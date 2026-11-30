@@ -1232,14 +1232,14 @@
   /* ================= CORRECTIONS DU THEME SOMBRE ================= */
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #101713;
-    --bg-elevated: #1a241e;
-    --bg-subtle: #26332b;
-    --ink: #f1f6f2;
-    --ink-muted: #bdc9c0;
-    --primary: #69d393;
-    --primary-light: #8be2aa;
-    --primary-soft: rgba(105, 211, 147, .18);
+    --bg: #050806;
+    --bg-elevated: #101812;
+    --bg-subtle: #19271d;
+    --ink: #f2fff5;
+    --ink-muted: #b6cbbb;
+    --primary: #39e875;
+    --primary-light: #75ff9e;
+    --primary-soft: rgba(57, 232, 117, .17);
     --soil: #e0ad82;
     --soil-soft: rgba(224, 173, 130, .18);
     --amber: #f2bd61;
@@ -1248,7 +1248,7 @@
     --water-soft: rgba(120, 197, 240, .18);
     --danger: #ff8278;
     --danger-soft: rgba(255, 130, 120, .18);
-    --border: #435449;
+    --border: #285638;
     --shadow: 0 8px 24px rgba(0, 0, 0, .28);
     --shadow-lg: 0 14px 34px rgba(0, 0, 0, .42);
   }
@@ -1259,24 +1259,24 @@
   /* Les cartes d'accueil ne doivent plus conserver leurs dégradés crème. */
   :root[data-theme="dark"] .mod-card,
   :root[data-theme="dark"] .mod-card.featured {
-    background: linear-gradient(145deg, #202d25, #19231d 72%, #172019) !important;
-    border-color: #435b49 !important;
+    background: linear-gradient(145deg, #142219, #0b120d 72%, #080e0a) !important;
+    border-color: #28643c !important;
     color: var(--ink) !important;
     box-shadow: 0 8px 22px rgba(0, 0, 0, .22);
   }
   :root[data-theme="dark"] .mod-card:hover {
-    border-color: #79c995 !important;
+    border-color: #39e875 !important;
     box-shadow: 0 14px 28px rgba(0, 0, 0, .36);
   }
   :root[data-theme="dark"] .mod-icon {
-    background: #304638 !important;
-    color: #d7f4df !important;
+    background: #183b25 !important;
+    color: #caffd7 !important;
   }
   :root[data-theme="dark"] .mod-icon-art,
   :root[data-theme="dark"] .mod-card:nth-child(3n+2) .mod-icon-art,
   :root[data-theme="dark"] .mod-card:nth-child(3n) .mod-icon-art {
-    background: linear-gradient(145deg, #354b3b, #293a30) !important;
-    box-shadow: inset 0 0 0 1px #526c58, 0 5px 12px rgba(0,0,0,.24);
+    background: linear-gradient(145deg, #1d482b, #102719) !important;
+    box-shadow: inset 0 0 0 1px #347b49, 0 5px 12px rgba(0,0,0,.3);
   }
   :root[data-theme="dark"] .mod-card::before { background: rgba(105, 211, 147, .08); }
 
@@ -1636,13 +1636,13 @@ const state = {
   wormLineIdx: 0,
   wormMood: 'happy',
   surpriseIdx: 0,
-  theme: 'biodiversity'
+  theme: 'dark'
 };
 
 try {
   const saved = JSON.parse(localStorage.getItem('menaces_sol_1cgea_v2') || '{}');
   Object.assign(state, saved);
-  if (state.theme === 'light' || state.theme === 'slate' || !['biodiversity','dark'].includes(state.theme)) state.theme = 'biodiversity';
+  state.theme = 'dark';
 } catch (e) {}
 
 function saveState() {
@@ -3671,8 +3671,7 @@ let timerInterval = null;
 let startTime = 0;
 
 const THEMES = [
-  { id: 'biodiversity', label: 'Nature & Biodiversité' },
-  { id: 'dark', label: 'Sombre' }
+  { id: 'dark', label: 'Noir & vert' }
 ];
 
 const LULU_SURPRISES=['Un gramme de sol peut abriter des milliards de bactéries.','Les lombrics creusent des galeries qui facilitent l’infiltration de l’eau.','Un sol couvert résiste mieux à l’érosion.','La matière organique nourrit les organismes du sol.','Le tassement réduit les espaces entre les particules.'];
