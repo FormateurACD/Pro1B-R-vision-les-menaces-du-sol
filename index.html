@@ -1642,7 +1642,7 @@ const state = {
 try {
   const saved = JSON.parse(localStorage.getItem('menaces_sol_1cgea_v2') || '{}');
   Object.assign(state, saved);
-  state.theme = 'dark';
+  if (!['light', 'dark'].includes(state.theme)) state.theme = 'dark';
 } catch (e) {}
 
 function saveState() {
@@ -3671,6 +3671,7 @@ let timerInterval = null;
 let startTime = 0;
 
 const THEMES = [
+  { id: 'light', label: 'Clair' },
   { id: 'dark', label: 'Noir & vert' }
 ];
 
