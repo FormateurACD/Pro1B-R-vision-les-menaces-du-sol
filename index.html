@@ -1069,7 +1069,28 @@
     --shadow-lg: 0 14px 34px rgba(54, 76, 43, .15);
     --font: "Trebuchet MS", "Segoe UI", sans-serif;
   }
-  body { background-image: radial-gradient(ellipse at 12% 8%, rgba(181, 207, 151, .20), transparent 34%), radial-gradient(ellipse at 88% 70%, rgba(205, 174, 123, .13), transparent 38%); }
+  /* Fond façon carnet de terrain : papier, reliefs et traces naturelles */
+  body {
+    background-color: #e8ead7;
+    background-image:
+      radial-gradient(ellipse at 12% 8%, rgba(181, 207, 151, .28), transparent 34%),
+      radial-gradient(ellipse at 88% 70%, rgba(205, 174, 123, .22), transparent 38%),
+      repeating-linear-gradient(17deg, rgba(102, 119, 70, .035) 0, rgba(102, 119, 70, .035) 1px, transparent 1px, transparent 7px);
+    background-attachment: fixed;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .34;
+    background:
+      repeating-radial-gradient(ellipse at 18% 28%, transparent 0 34px, rgba(91, 112, 67, .10) 35px, transparent 37px, transparent 66px),
+      repeating-radial-gradient(ellipse at 82% 76%, transparent 0 46px, rgba(133, 99, 58, .08) 47px, transparent 49px, transparent 88px);
+    mask-image: linear-gradient(to bottom, black, rgba(0,0,0,.65));
+  }
+  #ambient-canvas { opacity: .24; }
   h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; letter-spacing: 0; color: var(--ink); }
   h1 { font-size: 1.75rem; }
   h2 { font-size: 1.35rem; }
