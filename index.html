@@ -1421,6 +1421,31 @@
     border-color: #484848 !important;
   }
 
+
+  /* CORRECTION FOND GLOBAL DU MODE SOMBRE */
+  :root[data-theme="dark"] {
+    --bg: #303030 !important;
+    --bg-elevated: #252525 !important;
+    --bg-subtle: #3b3b3b !important;
+    --ink: #f2f2f2 !important;
+    --ink-muted: #c2c2c2 !important;
+    --border: #505050 !important;
+  }
+  :root[data-theme="dark"] html,
+  :root[data-theme="dark"] body,
+  :root[data-theme="dark"] #app,
+  :root[data-theme="dark"] main {
+    background-color: #303030 !important;
+    color: #f2f2f2 !important;
+  }
+  :root[data-theme="dark"] #ambient-canvas {
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+  :root[data-theme="dark"] #lulu-intro {
+    background: #303030 !important;
+  }
+
 </style>
 </head>
 <body>
