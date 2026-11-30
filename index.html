@@ -1060,6 +1060,67 @@
     .cw-grid { grid-template-columns: repeat(11, minmax(25px, 31px)); gap: 2px; }
     .cw-cell { font-size: 0.85rem; }
   }
+
+  /* ================= INTRODUCTION DE LULU ================= */
+  #lulu-intro {
+    position: fixed; inset: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; overflow: hidden;
+    background: radial-gradient(circle at 50% 35%, #f5ffe9 0%, #d7edcf 52%, #a9d2a7 100%);
+    color: #183522;
+  }
+  .intro-inner { width: min(760px, 100%); text-align: center; }
+  .intro-kicker { font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: #287348; }
+  .intro-title { font-size: clamp(2rem, 6vw, 3.5rem); margin: 8px 0 0; color: #174b2d; }
+  .intro-worm {
+    width: clamp(190px, 38vw, 310px); height: clamp(190px, 38vw, 310px);
+    object-fit: cover; border-radius: 50%; mix-blend-mode: multiply;
+    filter: drop-shadow(0 14px 12px rgba(27,75,43,.18));
+    animation: introWiggle 2.8s ease-in-out infinite;
+  }
+  @keyframes introWiggle {
+    0%,100% { transform: rotate(-3deg) translateY(0) scale(1); }
+    50% { transform: rotate(3deg) translateY(-9px) scale(1.03); }
+  }
+  .intro-bubble {
+    max-width: 680px; margin: 4px auto 20px; padding: 22px 24px;
+    background: white; border: 3px solid #65a875; border-radius: 24px;
+    box-shadow: 0 12px 30px rgba(28,75,42,.14);
+    font-size: clamp(1rem, 2.5vw, 1.16rem); line-height: 1.65;
+    text-align: left; position: relative;
+  }
+  .intro-bubble:before {
+    content: ""; position: absolute; top: -14px; left: 50%;
+    width: 24px; height: 24px; background: white;
+    border-left: 3px solid #65a875; border-top: 3px solid #65a875;
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .intro-go {
+    border: 0; border-radius: 999px; padding: 15px 28px;
+    background: #1b6b43; color: white; font: inherit; font-weight: 900;
+    font-size: 1.08rem; cursor: pointer; box-shadow: 0 7px 0 #10452b;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .intro-go:hover { transform: translateY(-2px); box-shadow: 0 9px 0 #10452b; }
+  #lulu-intro.exploding .intro-worm {
+    animation: luluPop .85s ease-in forwards;
+  }
+  #lulu-intro.exploding .intro-bubble,
+  #lulu-intro.exploding .intro-kicker,
+  #lulu-intro.exploding .intro-title,
+  #lulu-intro.exploding .intro-go { animation: introFade .55s ease-in forwards; }
+  @keyframes luluPop {
+    0% { transform: scale(1) rotate(0); opacity: 1; }
+    35% { transform: scale(1.18) rotate(12deg); }
+    65% { transform: scale(1.35) rotate(-15deg); filter: brightness(1.5); }
+    100% { transform: scale(2.2) rotate(25deg); opacity: 0; }
+  }
+  @keyframes introFade { to { opacity: 0; transform: translateY(12px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .intro-worm { animation: none; }
+    #lulu-intro.exploding .intro-worm { animation-duration: .2s; }
+  }
+
 </style>
 </head>
 <body>
@@ -3523,8 +3584,41 @@ function finishModule(idx, errors, pts) {
   $('#btn-back-home').onclick = () => { sfx.tap(); renderHome(); };
 }
 
+
+function launchIntro() {
+  const topbar = $('#topbar');
+  topbar.style.display = 'none';
+  $('#app').innerHTML = `
+    <section id="lulu-intro" aria-label="Bienvenue dans le module de révision">
+      <div class="intro-inner">
+        <div class="intro-kicker">Une petite minute avant de commencer…</div>
+        <h1 class="intro-title">Lulu a quelque chose à te dire !</h1>
+        <img class="intro-worm" src="https://thumbs.dreamstime.com/b/pink-happy-worm-vector-flat-style-earthworm-cartoon-character-isolated-illustration-white-background-236424510.jpg?w=576" alt="Lulu le lombric">
+        <div class="intro-bubble">
+          <strong>« Salut !!! Moi, c’est Lulu le lombric ! 🪱</strong><br>
+          Le module qui suit est là pour t’aider à réviser. Attention : il ne remplace pas ton cours (désolé, je ne peux pas faire disparaître les cahiers par magie… j’ai déjà essayé avec une feuille, ça n’a pas marché !).
+          <br><br>
+          Ici, tu vas pouvoir travailler autrement avec des jeux, des défis et des petites missions pour vérifier ce que tu as compris. Tu peux te tromper : ce n’est pas grave, même les lombrics font des erreurs de galerie !
+          <br><br>
+          Alors observe, réfléchis, teste tes connaissances… et surtout, prends soin des sols. Allez, on remue ses méninges… et ses anneaux ! »
+        </div>
+        <button class="intro-go" id="btn-intro-go">C’est parti, Lulu ! 🚜</button>
+      </div>
+    </section>
+  `;
+  $('#btn-intro-go').onclick = () => {
+    const intro = $('#lulu-intro');
+    if (!intro || intro.classList.contains('exploding')) return;
+    intro.classList.add('exploding');
+    setTimeout(() => {
+      topbar.style.display = '';
+      renderHome();
+    }, 850);
+  };
+}
+
 // Initialisation
-renderHome();
+launchIntro();
 </script>
 </body>
 </html>
