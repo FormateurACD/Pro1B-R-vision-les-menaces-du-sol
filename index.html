@@ -363,7 +363,8 @@
     flex-shrink: 0;
     width: 74px;
     height: 74px;
-    border-radius: 16px;
+    border-radius: 50%;
+    overflow: hidden;
     background: var(--primary-soft);
     border: 1px solid var(--border);
     display: flex;
@@ -376,9 +377,10 @@
     transform: scale(1.05) rotate(-2deg);
   }
   .worm-svg {
-    width: 62px;
-    height: 62px;
-    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
     mix-blend-mode: multiply;
     animation: wormWiggle 3.2s ease-in-out infinite;
     transform-origin: center bottom;
