@@ -3726,14 +3726,14 @@ function renderHome() {
   };
 
   const grid = $('#mod-grid');
-  const moduleArt = ['🌾','🪱','🦋','📝','🐞','🧬','🌱','📓','🛰️','🔗','🌻','🌳','🗂️','🛡️'];
+  // Les tuiles reprennent exactement l’icône définie pour chaque module.
   MODULES.forEach((m, idx) => {
     const prog = state.done[m.id];
     const card = el('button', `mod-card ${m.featured ? 'featured' : ''}`);
     card.innerHTML = `
       <div>
         <div class="mod-top">
-          <div class="mod-icon mod-icon-art" aria-hidden="true">${moduleArt[idx] || '🌿'}</div>
+          <div class="mod-icon mod-icon-art" aria-hidden="true">${m.icon || '🌿'}</div>
           <span class="mod-tag">${m.tag}</span>
         </div>
         <div class="mod-title">${idx + 1}. ${m.title}</div>
