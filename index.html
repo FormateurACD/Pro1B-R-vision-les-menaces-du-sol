@@ -1372,43 +1372,67 @@ const POINT_CLICK_SPOTS = [
     id: 'lombric',
     label: 'Lombric anécique (Macrofaune)',
     role: 'Ingénieur du sol',
-    detail: 'Creuse des galeries verticales profondes, brassant la matière organique et améliorant l’infiltration de l’eau et l’aération.',
-    cx: 155, cy: 235
+    detail: 'Creuse des galeries verticales profondes, brasse la matière organique et améliore l’infiltration de l’eau ainsi que l’aération.',
+    cx: 155, cy: 235,
+    question: 'Quel est le principal rôle du lombric anécique dans le sol ?',
+    options: ['Il compacte les horizons profonds', 'Il creuse des galeries qui facilitent l’aération et l’infiltration', 'Il absorbe les sels minéraux à la place des racines'],
+    answer: 1,
+    explanation: 'Ses galeries améliorent la circulation de l’air et de l’eau et participent au brassage de la matière organique.'
   },
   {
     id: 'mycelium',
     label: 'Réseau mycélien & champignons',
     role: 'Décomposeur & agrégateur',
-    detail: 'Ses filaments (hyphes) lient les particules minérales et la matière organique, stabilisant la structure du sol.',
-    cx: 310, cy: 165
+    detail: 'Ses filaments (hyphes) décomposent la matière organique et relient les particules minérales, contribuant à stabiliser la structure du sol.',
+    cx: 310, cy: 165,
+    question: 'À quoi servent notamment les filaments du mycélium ?',
+    options: ['À lier les particules et stabiliser les agrégats du sol', 'À rendre le sol totalement imperméable', 'À remplacer les réserves d’eau souterraine'],
+    answer: 0,
+    explanation: 'Les hyphes des champignons relient les particules et favorisent la formation d’agrégats stables.'
   },
   {
     id: 'collembole',
     label: 'Collembole (Mésofaune 0,2–4 mm)',
     role: 'Fragmentateur de litière',
-    detail: 'Vit dans la litière et les premiers centimètres : fragmente les débris végétaux et stimule l’activité microbienne.',
-    cx: 465, cy: 125
+    detail: 'Vit dans la litière et les premiers centimètres du sol : il fragmente les débris végétaux et stimule l’activité microbienne.',
+    cx: 465, cy: 125,
+    question: 'Quel service le collembole rend-il à l’écosystème du sol ?',
+    options: ['Il fragmente les débris végétaux de la litière', 'Il creuse de grandes galeries verticales', 'Il provoque le tassement du sol'],
+    answer: 0,
+    explanation: 'En fragmentant les débris végétaux, le collembole facilite leur décomposition par les micro-organismes.'
   },
   {
     id: 'nematode',
     label: 'Nématode (Microfaune < 0,2 mm)',
     role: 'Régulateur du film d’eau',
-    detail: 'Se déplace dans l’eau des pores du sol et régule les populations de bactéries et de champignons.',
-    cx: 615, cy: 250
+    detail: 'Se déplace dans l’eau présente dans les pores du sol et participe à la régulation des populations de bactéries et de champignons.',
+    cx: 615, cy: 250,
+    question: 'Où le nématode se déplace-t-il principalement dans le sol ?',
+    options: ['Dans les grosses galeries à l’air libre uniquement', 'Dans le film d’eau des pores du sol', 'À la surface des feuilles'],
+    answer: 1,
+    explanation: 'La microfaune comme les nématodes vit dans les films d’eau qui entourent les particules du sol.'
   },
   {
     id: 'racines',
     label: 'Racines & exsudats racinaires',
     role: 'Alimentation en carbone',
-    detail: 'Nourrissent la rhizosphère en sucres et débris végétaux, moteur de la vie biologique et de la matière organique.',
-    cx: 245, cy: 315
+    detail: 'Libèrent dans la rhizosphère des sucres et d’autres composés organiques qui nourrissent les organismes du sol.',
+    cx: 245, cy: 315,
+    question: 'Que fournissent les exsudats racinaires aux organismes du sol ?',
+    options: ['Du carbone sous forme de composés organiques', 'Du sel de déneigement', 'Uniquement de l’oxygène pur'],
+    answer: 0,
+    explanation: 'Les exsudats racinaires apportent du carbone facilement utilisable par de nombreux micro-organismes de la rhizosphère.'
   },
   {
     id: 'nappe',
     label: 'Eau souterraine & porosité',
     role: 'Ressource à protéger',
-    detail: 'Un sol vivant et non compacté filtre l’eau, alors qu’un excès d’engrais minéraux ou d’imperméabilisation la menace.',
-    cx: 530, cy: 365
+    detail: 'Un sol poreux, vivant et non compacté favorise l’infiltration et la filtration de l’eau. Les pollutions et l’imperméabilisation menacent cette ressource.',
+    cx: 530, cy: 365,
+    question: 'Quelle pratique favorise la protection de l’eau qui s’infiltre dans le sol ?',
+    options: ['Imperméabiliser les parcelles', 'Tasser le sol avec des engins sur sol humide', 'Préserver une bonne structure et la porosité du sol'],
+    answer: 2,
+    explanation: 'Une structure préservée et une bonne porosité facilitent l’infiltration de l’eau et limitent le ruissellement.'
   }
 ];
 
@@ -2247,19 +2271,22 @@ function buildSoilProfileSVG() {
 }
 function runPointAndClickGame(container, onFinish) {
   const foundSet = new Set();
-  let inspectCount = 0;
+  const answeredSet = new Set();
+  let errors = 0;
+  let points = 0;
 
   container.innerHTML = `
     <div class="card">
       <div class="step-bar">
-        <span id="pnc-counter">0 / ${POINT_CLICK_SPOTS.length} éléments explorés</span>
-        <span>Cliquez sur chaque repère numéroté dans le profil de sol</span>
+        <span id="pnc-counter">0 / ${POINT_CLICK_SPOTS.length} éléments compris</span>
+        <span>Explorez les repères du profil de sol</span>
       </div>
+      <p class="muted" style="margin-bottom:12px;">Touchez un repère pour découvrir l’organisme ou l’élément du sol, puis répondez à son mini-QCM pour valider votre observation.</p>
       <div class="pnc-stage-wrap" id="pnc-svg-box">${buildSoilProfileSVG()}</div>
       <div class="pnc-hud-bar" id="pnc-inspector">
         <div>
           <strong style="color:var(--primary);">Loupe d'observation active :</strong>
-          <span class="muted"> Cliquez sur l’un des 6 repères du profil de sol pour découvrir son rôle.</span>
+          <span class="muted"> Sélectionnez un halo dans l’illustration pour commencer votre enquête.</span>
         </div>
       </div>
       <div class="feedback"></div>
@@ -2274,39 +2301,92 @@ function runPointAndClickGame(container, onFinish) {
     return;
   }
 
+  function updateCounter() {
+    $('#pnc-counter').textContent = `${answeredSet.size} / ${POINT_CLICK_SPOTS.length} éléments compris`;
+  }
+
+  function showCompletion() {
+    if (answeredSet.size !== POINT_CLICK_SPOTS.length || container.querySelector('.next-action-btn')) return;
+    sfx.ok();
+    showFeedback(container, true, 'Bravo ! Vous avez identifié les 6 éléments du profil et répondu correctement à leurs questions.');
+    appendNextBtn(container, () => onFinish(errors, points), 'Valider l’exploration →');
+  }
+
+  function showObservation(data) {
+    if (answeredSet.has(data.id)) {
+      inspector.innerHTML = `
+        <div style="flex:1;min-width:240px;">
+          <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:var(--primary);">${data.role}</div>
+          <h3 style="margin:2px 0 4px;">${data.label}</h3>
+          <p style="margin:0;font-size:0.93rem;">${data.detail}</p>
+          <p style="margin:10px 0 0;color:var(--primary);font-weight:700;">✓ Mini-QCM déjà réussi !</p>
+        </div>
+        <span class="stat-pill">${answeredSet.size} / ${POINT_CLICK_SPOTS.length} compris</span>
+      `;
+      return;
+    }
+
+    inspector.innerHTML = `
+      <div style="flex:1;min-width:240px;">
+        <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:var(--primary);">${data.role}</div>
+        <h3 style="margin:2px 0 4px;">${data.label}</h3>
+        <p style="margin:0 0 12px;font-size:0.93rem;">${data.detail}</p>
+        <div style="border-top:1px solid var(--border);padding-top:12px;">
+          <strong>🧠 Mini-QCM de Lulu</strong>
+          <p style="margin:6px 0 8px;font-weight:650;">${data.question}</p>
+          <div class="options-grid" id="pnc-quiz-options"></div>
+          <div class="feedback" id="pnc-quiz-feedback"></div>
+        </div>
+      </div>
+      <span class="stat-pill">${answeredSet.size} / ${POINT_CLICK_SPOTS.length} compris</span>
+    `;
+
+    const options = $('#pnc-quiz-options');
+    data.options.forEach((option, index) => {
+      const btn = el('button', 'btn opt-btn', option);
+      btn.type = 'button';
+      btn.onclick = () => {
+        if (answeredSet.has(data.id) || btn.disabled) return;
+        if (index === data.answer) {
+          answeredSet.add(data.id);
+          foundSet.add(data.id);
+          points += 10;
+          options.querySelectorAll('button').forEach(b => b.disabled = true);
+          btn.classList.add('correct');
+          const fb = $('#pnc-quiz-feedback');
+          fb.className = 'feedback show ok';
+          fb.innerHTML = '<strong>Bonne réponse !</strong> ' + data.explanation;
+          const spot = svg.querySelector('[data-spot="' + data.id + '"]');
+          if (spot) spot.classList.add('spotted');
+          sfx.ok();
+          updateCounter();
+          const badge = inspector.querySelector('.stat-pill');
+          if (badge) badge.textContent = answeredSet.size + ' / ' + POINT_CLICK_SPOTS.length + ' compris';
+          showCompletion();
+        } else {
+          errors++;
+          btn.disabled = true;
+          btn.classList.add('wrong');
+          const fb = $('#pnc-quiz-feedback');
+          fb.className = 'feedback show err';
+          fb.innerHTML = '<strong>Pas tout à fait.</strong> Relisez l’observation et essayez une autre proposition.';
+          sfx.err();
+        }
+      };
+      options.append(btn);
+    });
+  }
+
   svg.querySelectorAll('.pnc-spot').forEach(spotEl => {
     spotEl.setAttribute('tabindex', '0');
     spotEl.setAttribute('role', 'button');
     const spotData = POINT_CLICK_SPOTS.find(x => x.id === spotEl.dataset.spot);
     if (spotData) spotEl.setAttribute('aria-label', 'Découvrir : ' + spotData.label);
     const inspectSpot = () => {
-      const id = spotEl.dataset.spot;
-      const data = POINT_CLICK_SPOTS.find(x => x.id === id);
+      const data = POINT_CLICK_SPOTS.find(x => x.id === spotEl.dataset.spot);
       if (!data) return;
-
-      inspectCount++;
-      foundSet.add(id);
-      spotEl.classList.add('spotted');
       sfx.tap();
-
-      inspector.innerHTML = `
-        <div style="flex:1;min-width:240px;">
-          <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:var(--primary);">${data.role}</div>
-          <h3 style="margin:2px 0 4px;">${data.label}</h3>
-          <p style="margin:0;font-size:0.93rem;">${data.detail}</p>
-        </div>
-        <span class="stat-pill">${foundSet.size} / ${POINT_CLICK_SPOTS.length} découverts</span>
-      `;
-
-      $('#pnc-counter').textContent = `${foundSet.size} / ${POINT_CLICK_SPOTS.length} éléments explorés`;
-
-      if (foundSet.size === POINT_CLICK_SPOTS.length && !container.querySelector('.next-action-btn')) {
-        sfx.ok();
-        const extraClicks = Math.max(0, inspectCount - POINT_CLICK_SPOTS.length);
-        const pts = Math.max(20, 40 - extraClicks * 2);
-        showFeedback(container, true, 'Vous avez exploré l’ensemble du profil de sol et compris le rôle de chaque acteur biologique.');
-        appendNextBtn(container, () => onFinish(0, pts), 'Valider l’exploration →');
-      }
+      showObservation(data);
     };
     spotEl.addEventListener('click', inspectSpot);
     spotEl.addEventListener('keydown', event => {
@@ -2317,7 +2397,6 @@ function runPointAndClickGame(container, onFinish) {
     });
   });
 }
-
 // Moteur générique de QCM / Vrai-Faux avec schémas statistiques optionnels
 function buildCourseChartHTML(chartKey) {
   if (chartKey === 'brgm') {
