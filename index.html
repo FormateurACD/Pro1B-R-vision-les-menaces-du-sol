@@ -1228,6 +1228,100 @@
     #lulu-intro.exploding .intro-worm { animation-duration: .2s; }
   }
 
+
+  /* ================= CORRECTIONS DU THEME SOMBRE ================= */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #101713;
+    --bg-elevated: #1a241e;
+    --bg-subtle: #26332b;
+    --ink: #f1f6f2;
+    --ink-muted: #bdc9c0;
+    --primary: #69d393;
+    --primary-light: #8be2aa;
+    --primary-soft: rgba(105, 211, 147, .18);
+    --soil: #e0ad82;
+    --soil-soft: rgba(224, 173, 130, .18);
+    --amber: #f2bd61;
+    --amber-soft: rgba(242, 189, 97, .18);
+    --water: #78c5f0;
+    --water-soft: rgba(120, 197, 240, .18);
+    --danger: #ff8278;
+    --danger-soft: rgba(255, 130, 120, .18);
+    --border: #435449;
+    --shadow: 0 8px 24px rgba(0, 0, 0, .28);
+    --shadow-lg: 0 14px 34px rgba(0, 0, 0, .42);
+  }
+
+  :root[data-theme="dark"] body,
+  :root[data-theme="dark"] main { color: var(--ink); }
+
+  /* Les cartes d'accueil ne doivent plus conserver leurs dégradés crème. */
+  :root[data-theme="dark"] .mod-card,
+  :root[data-theme="dark"] .mod-card.featured {
+    background: linear-gradient(145deg, #202d25, #19231d 72%, #172019) !important;
+    border-color: #435b49 !important;
+    color: var(--ink) !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .22);
+  }
+  :root[data-theme="dark"] .mod-card:hover {
+    border-color: #79c995 !important;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, .36);
+  }
+  :root[data-theme="dark"] .mod-icon {
+    background: #304638 !important;
+    color: #d7f4df !important;
+  }
+  :root[data-theme="dark"] .mod-icon-art,
+  :root[data-theme="dark"] .mod-card:nth-child(3n+2) .mod-icon-art,
+  :root[data-theme="dark"] .mod-card:nth-child(3n) .mod-icon-art {
+    background: linear-gradient(145deg, #354b3b, #293a30) !important;
+    box-shadow: inset 0 0 0 1px #526c58, 0 5px 12px rgba(0,0,0,.24);
+  }
+  :root[data-theme="dark"] .mod-card::before { background: rgba(105, 211, 147, .08); }
+
+  /* Surfaces, champs et éléments de navigation communs. */
+  :root[data-theme="dark"] .card,
+  :root[data-theme="dark"] .sim-decision-card,
+  :root[data-theme="dark"] .pnc-hud-bar,
+  :root[data-theme="dark"] .stat-pill {
+    background-color: var(--bg-elevated);
+    border-color: var(--border);
+    color: var(--ink);
+  }
+  :root[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+  :root[data-theme="dark"] textarea,
+  :root[data-theme="dark"] select {
+    background: #111a14;
+    color: var(--ink);
+    border-color: #526658;
+  }
+  :root[data-theme="dark"] input::placeholder,
+  :root[data-theme="dark"] textarea::placeholder { color: #aab9ae; opacity: 1; }
+  :root[data-theme="dark"] .icon-btn {
+    background: #202d25;
+    color: var(--ink);
+    border-color: #526658;
+  }
+  :root[data-theme="dark"] .icon-btn:hover { background: #304638; }
+  :root[data-theme="dark"] a { color: #91dcb0; }
+  :root[data-theme="dark"] .muted,
+  :root[data-theme="dark"] .mod-desc { color: var(--ink-muted); }
+
+  /* Les visuels pédagogiques gardent leur identité mais restent lisibles. */
+  :root[data-theme="dark"] .map-frame { border-color: var(--border); }
+  :root[data-theme="dark"] .garden-count {
+    background: var(--bg-subtle);
+    color: var(--primary);
+  }
+  :root[data-theme="dark"] .earned-badge,
+  :root[data-theme="dark"] .new-badges {
+    background: #3a3020;
+    color: #ffe0a0;
+    border-color: #92713a;
+  }
+  :root[data-theme="dark"] .diploma { color: #3e3219; }
+
 </style>
 </head>
 <body>
