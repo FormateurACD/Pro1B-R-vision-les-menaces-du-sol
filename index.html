@@ -3556,24 +3556,32 @@ function finishModule(idx, errors, pts) {
     pts: Math.max(prev.pts, pts)
   };
   state.best = Math.max(state.best, totalScore());
+  state.wormMood = errors === 0 ? 'proud' : (errors > 3 ? 'encouraging' : 'happy');
+  state.wormLineIdx = (state.wormLineIdx + 1) % WORM_LINES.length;
   saveState();
   renderTopbar();
   sfx.win();
+  const newBadges = unlockedBadges();
 
   const allCompleted = completedCount() === MODULES.length;
   const stage = $('#module-stage');
   stage.innerHTML = `
     <div class="card" style="text-align:center;padding:28px 20px;">
       <div class="stars" style="font-size:2.4rem;margin-bottom:6px;">${renderStars(stars)}</div>
+      <div class="lulu-reaction">${errors === 0 ? "😎 Lulu est impressionné : zéro faute, quel talent !" : (errors > 3 ? "💚 Pas de panique ! On apprend aussi en se trompant. Courage !" : "😊 Bravo ! Lulu remue ses anneaux de joie !")}</div>
+      ${newBadges.length ? `<div class="new-badges"><strong>Badges débloqués :</strong> ${newBadges.map(b => `${b.icon} ${b.title}`).join(" · ")}</div>` : ""}
       <h1>${stars === 3 ? 'Maîtrise technique confirmée' : (stars === 2 ? 'Bon résultat agronomique' : 'Module validé — Consolidation conseillée')}</h1>
       <p class="muted">Score obtenu : <strong>+${pts} points</strong> · ${errors} erreur${errors > 1 ? 's' : ''} relevée${errors > 1 ? 's' : ''}</p>
       <div class="context-box" style="text-align:left;max-width:720px;margin:16px auto;">
         <strong>Synthèse à retenir pour l’évaluation :</strong><br>${mod.summary}
       </div>
       ${allCompleted ? `
-        <div style="background:var(--primary-soft);border:1.5px solid var(--primary);border-radius:14px;padding:14px;max-width:720px;margin:16px auto;">
-          <strong style="color:var(--primary);font-size:1.05rem;">Parcours intégral validé — Niveau Expert des Sols (1ère Bac Pro CGEA)</strong><br>
-          <span class="muted">Score total : ${totalScore()} pts · Record personnel : ${state.best} pts</span>
+        <div class="diploma" id="lulu-diploma">
+          <div class="diploma-seal">🏅</div><div class="diploma-kicker">Diplôme de réussite</div>
+          <h2>Gardien(ne) des sols</h2><p>Ce diplôme atteste que tu as terminé les ${MODULES.length} ateliers de révision sur les menaces du sol.</p>
+          <div class="diploma-score">${totalScore()} points · ${Object.values(state.done).reduce((n,x)=>n+(x.stars||0),0)} étoiles</div>
+          <p>1ère Bac Pro CGEA · Remis par Lulu le Lombric 🪱</p>
+          <button class="btn" id="btn-print-diploma">🖨️ Imprimer mon diplôme</button>
         </div>
       ` : ''}
       <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:18px;">
@@ -3584,6 +3592,8 @@ function finishModule(idx, errors, pts) {
     </div>
   `;
 
+  attachWormCompanionEvents();
+  if ($('#btn-print-diploma')) $('#btn-print-diploma').onclick = () => window.print();
   $('#btn-replay').onclick = () => { sfx.tap(); startModule(idx); };
   if ($('#btn-next-mod')) $('#btn-next-mod').onclick = () => { sfx.tap(); startModule(idx + 1); };
   $('#btn-back-home').onclick = () => { sfx.tap(); renderHome(); };
