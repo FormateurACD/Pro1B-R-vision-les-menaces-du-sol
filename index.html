@@ -3650,6 +3650,13 @@ function updateTimer() {
   pill.textContent = `${m}:${s}`;
 }
 
+const MODULE_EMOJI = {
+  diag: '🌾', pnc: '🪱', crossword: '🦋', report: '📝',
+  bio: '🐞', dna: '🧬', match: '🌱', cloze: '📓',
+  radar: '🛰️', chain: '🔗', numbers: '🌻', cases: '🌳',
+  memo: '🗂️', sim: '🛡️'
+};
+
 function renderHome() {
   clearInterval(timerInterval);
   currentModuleIdx = null;
@@ -3733,7 +3740,7 @@ function renderHome() {
     card.innerHTML = `
       <div>
         <div class="mod-top">
-          <div class="mod-icon mod-icon-art" aria-hidden="true">${m.icon || '🌿'}</div>
+          <div class="mod-icon mod-icon-art" aria-hidden="true">${MODULE_EMOJI[m.id] || '🌿'}</div>
           <span class="mod-tag">${m.tag}</span>
         </div>
         <div class="mod-title">${idx + 1}. ${m.title}</div>
@@ -3762,7 +3769,7 @@ function startModule(idx) {
   app.innerHTML = `
     ${buildWormCompanionHTML()}
     <div class="card" style="display:flex;align-items:center;gap:14px;padding:16px 20px;">
-      <div class="mod-icon">${mod.icon}</div>
+      <div class="mod-icon mod-icon-art" aria-hidden="true">${MODULE_EMOJI[mod.id] || '🌿'}</div>
       <div>
         <span class="mod-tag">${mod.tag}</span>
         <h1 style="font-size:1.3rem;margin:2px 0;">${mod.title}</h1>
