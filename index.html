@@ -434,13 +434,16 @@
   }
   .pnc-spot {
     cursor: pointer;
-    transition: transform 0.2s, filter 0.2s;
-    transform-box: fill-box;
-    transform-origin: center;
+    pointer-events: all;
+    touch-action: manipulation;
+    transition: filter 0.2s;
   }
-  .pnc-spot:hover {
-    transform: scale(1.1);
-    filter: drop-shadow(0 0 8px rgba(255, 224, 130, 0.85));
+  /* Ne pas appliquer transform au groupe SVG : cela écrase son translate()
+     et déplace le repère au lieu de l'agrandir sur place. */
+  .pnc-spot:hover,
+  .pnc-spot:focus-visible {
+    filter: drop-shadow(0 0 8px rgba(255, 224, 130, 0.95));
+    outline: none;
   }
   .pnc-spot.spotted circle.pnc-marker {
     fill: #28a762 !important;
@@ -2231,8 +2234,17 @@ function runPointAndClickGame(container, onFinish) {
   const svg = $('#pnc-svg-box svg');
   const inspector = $('#pnc-inspector');
 
+  if (!svg || !inspector) {
+    container.innerHTML = '<div class="feedback show err">Le profil du sol ne s’est pas chargé. Revenez au menu puis relancez l’atelier.</div>';
+    return;
+  }
+
   svg.querySelectorAll('.pnc-spot').forEach(spotEl => {
-    spotEl.onclick = () => {
+    spotEl.setAttribute('tabindex', '0');
+    spotEl.setAttribute('role', 'button');
+    const spotData = POINT_CLICK_SPOTS.find(x => x.id === spotEl.dataset.spot);
+    if (spotData) spotEl.setAttribute('aria-label', 'Découvrir : ' + spotData.label);
+    const inspectSpot = () => {
       const id = spotEl.dataset.spot;
       const data = POINT_CLICK_SPOTS.find(x => x.id === id);
       if (!data) return;
@@ -2261,6 +2273,13 @@ function runPointAndClickGame(container, onFinish) {
         appendNextBtn(container, () => onFinish(0, pts), 'Valider l’exploration →');
       }
     };
+    spotEl.addEventListener('click', inspectSpot);
+    spotEl.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        inspectSpot();
+      }
+    });
   });
 }
 
