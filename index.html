@@ -1636,13 +1636,13 @@ const state = {
   wormLineIdx: 0,
   wormMood: 'happy',
   surpriseIdx: 0,
-  theme: 'dark'
+  theme: 'light'
 };
 
 try {
   const saved = JSON.parse(localStorage.getItem('menaces_sol_1cgea_v2') || '{}');
   Object.assign(state, saved);
-  if (!['light', 'dark'].includes(state.theme)) state.theme = 'dark';
+  state.theme = 'light';
 } catch (e) {}
 
 function saveState() {
