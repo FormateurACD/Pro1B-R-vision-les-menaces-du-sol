@@ -1,0 +1,3539 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Les menaces du sol – 1ère Bac Pro CGEA</title>
+<style>
+  /* ================= VARIABLES & DESIGN SYSTEM AGRO-TECH ================= */
+  :root {
+    --bg: #e7ece8;
+    --bg-elevated: #f9fbfa;
+    --bg-subtle: #d5dfd8;
+    --ink: #16221b;
+    --ink-muted: #47594e;
+    --primary: #1b6b43;
+    --primary-light: #288a59;
+    --primary-soft: rgba(27, 107, 67, 0.13);
+    --soil: #7c4d2b;
+    --soil-soft: rgba(124, 77, 43, 0.13);
+    --amber: #c97a16;
+    --amber-soft: rgba(201, 122, 22, 0.15);
+    --water: #1b6fa8;
+    --water-soft: rgba(27, 111, 168, 0.13);
+    --danger: #b83227;
+    --danger-soft: rgba(184, 50, 39, 0.13);
+    --border: #bfd0c4;
+    --shadow: 0 8px 24px rgba(16, 34, 24, 0.08);
+    --shadow-lg: 0 14px 34px rgba(16, 34, 24, 0.14);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #121714;
+    --bg-elevated: #1b221e;
+    --bg-subtle: #242d28;
+    --ink: #edf2ee;
+    --ink-muted: #9aa89f;
+    --primary: #3ea36b;
+    --primary-light: #52b77f;
+    --primary-soft: rgba(62, 163, 107, 0.16);
+    --soil: #c88d61;
+    --soil-soft: rgba(200, 141, 97, 0.16);
+    --amber: #e69d35;
+    --amber-soft: rgba(230, 157, 53, 0.16);
+    --water: #4da3db;
+    --water-soft: rgba(77, 163, 219, 0.16);
+    --danger: #e05a4f;
+    --danger-soft: rgba(224, 90, 79, 0.16);
+    --border: #2e3832;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.5);
+  }
+
+  :root[data-theme="biodiversity"] {
+    --bg: #dcebe0;
+    --bg-elevated: #f4faf5;
+    --bg-subtle: #c3dec9;
+    --ink: #112819;
+    --ink-muted: #355942;
+    --primary: #1b783c;
+    --primary-light: #27964e;
+    --primary-soft: rgba(27, 120, 60, 0.14);
+    --soil: #6b4c2a;
+    --soil-soft: rgba(107, 76, 42, 0.14);
+    --amber: #c88414;
+    --amber-soft: rgba(200, 132, 20, 0.16);
+    --water: #187787;
+    --water-soft: rgba(24, 119, 135, 0.14);
+    --danger: #b83b2b;
+    --danger-soft: rgba(184, 59, 43, 0.14);
+    --border: #a6cbb0;
+    --shadow: 0 8px 24px rgba(17, 40, 25, 0.09);
+    --shadow-lg: 0 14px 34px rgba(17, 40, 25, 0.15);
+  }
+
+  :root[data-theme="slate"] {
+    --bg: #dde3ea;
+    --bg-elevated: #f6f8fb;
+    --bg-subtle: #c6d0dc;
+    --ink: #141c24;
+    --ink-muted: #435161;
+    --primary: #155e75;
+    --primary-light: #0e7490;
+    --primary-soft: rgba(21, 94, 117, 0.14);
+    --soil: #78492a;
+    --soil-soft: rgba(120, 73, 42, 0.14);
+    --amber: #b4690e;
+    --amber-soft: rgba(180, 105, 14, 0.15);
+    --water: #1d4ed8;
+    --water-soft: rgba(29, 78, 216, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.13);
+    --border: #b3c0cf;
+    --shadow: 0 8px 24px rgba(20, 28, 36, 0.09);
+    --shadow-lg: 0 14px 34px rgba(20, 28, 36, 0.15);
+  }
+
+  * { box-sizing: border-box; }
+  html { height: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.25s, color 0.25s;
+    position: relative;
+  }
+
+  /* ================= ANIMATION DE FOND D'ÉCRAN ================= */
+  #ambient-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.72;
+  }
+
+  /* ================= TOP BAR ================= */
+  #topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--primary);
+  }
+  .brand-badge {
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .spacer { flex: 1; }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 140px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 8px;
+    background: var(--bg-subtle);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(.22,1,.36,1);
+  }
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 99px;
+    background: var(--bg-subtle);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .icon-btn {
+    min-height: 38px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.18s;
+  }
+  .icon-btn:hover { background: var(--bg-subtle); }
+
+  /* ================= LAYOUT & CARDS ================= */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+  .card {
+    background: color-mix(in srgb, var(--bg-elevated) 95%, transparent);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    animation: fadeSlide 0.35s ease-out;
+  }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  h1 {
+    font-size: 1.55rem;
+    line-height: 1.25;
+    margin: 0 0 8px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: 1.2rem;
+    line-height: 1.3;
+    margin: 0 0 12px;
+    font-weight: 700;
+  }
+  h3 {
+    font-size: 1.02rem;
+    margin: 0 0 8px;
+    font-weight: 700;
+  }
+  p { margin: 0 0 10px; color: var(--ink); }
+  .muted { color: var(--ink-muted); font-size: 0.92rem; }
+
+  /* ================= BUTTONS ================= */
+  .btn {
+    min-height: 46px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.18s;
+    text-align: center;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-light);
+    border-color: var(--primary-light);
+  }
+  .btn-amber {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #ffffff;
+  }
+  .btn-outline-danger {
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+  .btn-outline-danger:hover:not(:disabled) {
+    background: var(--danger-soft);
+  }
+
+  /* ================= HERO DASHBOARD ================= */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+    align-items: center;
+    background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--primary-soft) 100%);
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .kpi-box {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .kpi-val {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.1;
+  }
+  .kpi-lbl {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  /* ================= COMPAGNON LÉO LE LOMBRIC ================= */
+  .worm-companion {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--bg-elevated);
+    border: 1.5px solid var(--border);
+    border-left: 5px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .worm-avatar {
+    flex-shrink: 0;
+    width: 74px;
+    height: 74px;
+    border-radius: 16px;
+    background: var(--primary-soft);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .worm-avatar:hover {
+    transform: scale(1.05) rotate(-2deg);
+  }
+  .worm-svg {
+    width: 62px;
+    height: 62px;
+    animation: wormWiggle 3.2s ease-in-out infinite;
+    transform-origin: center bottom;
+  }
+  @keyframes wormWiggle {
+    0%, 100% { transform: rotate(0deg) translateY(0); }
+    25% { transform: rotate(-4deg) translateY(-2px); }
+    75% { transform: rotate(4deg) translateY(-1px); }
+  }
+  .worm-speech {
+    flex: 1;
+    min-width: 0;
+  }
+  .worm-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .worm-quote {
+    margin: 0 0 8px;
+    font-size: 0.96rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .worm-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* ================= POINT & CLICK : PROFIL DU SOL & BIODIVERSITÉ ================= */
+  .pnc-stage-wrap {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    background: #1b1512;
+  }
+  .pnc-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    touch-action: manipulation;
+  }
+  .pnc-spot {
+    cursor: pointer;
+    transition: transform 0.2s, filter 0.2s;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .pnc-spot:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 8px rgba(255, 224, 130, 0.85));
+  }
+  .pnc-spot.spotted circle.pnc-marker {
+    fill: #28a762 !important;
+    stroke: #ffffff !important;
+  }
+  .pnc-hud-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  /* ================= MODULE GRID ================= */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 22px 0 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 14px;
+  }
+  .mod-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+  .mod-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary);
+  }
+  .mod-card.featured {
+    border: 2px solid var(--primary);
+    background: linear-gradient(160deg, var(--bg-elevated) 60%, var(--primary-soft) 100%);
+  }
+  .mod-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .mod-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-soft);
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+  .mod-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+  .mod-title {
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--ink);
+    margin: 4px 0;
+  }
+  .mod-desc {
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    line-height: 1.4;
+  }
+  .mod-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+  }
+  .stars {
+    color: var(--amber);
+    letter-spacing: 2px;
+    font-size: 1rem;
+  }
+
+  /* ================= QUIZ & INTERACTION ELEMENTS ================= */
+  .step-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+  .context-box {
+    background: var(--amber-soft);
+    border-left: 4px solid var(--amber);
+    padding: 12px 14px;
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .opt-btn {
+    justify-content: flex-start;
+    text-align: left;
+    padding: 13px 16px;
+    line-height: 1.35;
+    min-height: 52px;
+  }
+  .opt-btn.correct {
+    background: var(--primary-soft) !important;
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+  }
+  .opt-btn.wrong {
+    background: var(--danger-soft) !important;
+    border-color: var(--danger) !important;
+    color: var(--danger) !important;
+    animation: shake 0.35s;
+  }
+  .opt-btn.selected {
+    outline: 3px solid var(--water);
+    border-color: var(--water);
+  }
+  @keyframes shake {
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  .feedback {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 0.94rem;
+    display: none;
+    line-height: 1.45;
+  }
+  .feedback.show {
+    display: block;
+    animation: fadeSlide 0.25s;
+  }
+  .feedback.ok {
+    background: var(--primary-soft);
+    border: 1px solid var(--primary);
+  }
+  .feedback.err {
+    background: var(--danger-soft);
+    border: 1px solid var(--danger);
+  }
+
+  /* ================= JEU 1 : DIAGNOSTIC PAYSAGER HD ================= */
+  .diag-layout {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .map-frame {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    background: #1a2634;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+  }
+  .map-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    touch-action: manipulation;
+  }
+  .zone-hit {
+    cursor: pointer;
+    transition: filter 0.2s, opacity 0.2s;
+  }
+  .zone-hit:hover {
+    filter: brightness(1.14) drop-shadow(0 0 6px rgba(255,255,255,0.6));
+  }
+  .zone-hit.found {
+    filter: brightness(1.18) drop-shadow(0 0 8px #52b77f);
+  }
+  .pulse-ring {
+    fill: none;
+    stroke: #ffd166;
+    stroke-width: 3;
+    stroke-dasharray: 6 4;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .show-hints .pulse-ring {
+    opacity: 1;
+    animation: ringPulse 1.4s infinite;
+  }
+  @keyframes ringPulse {
+    0%, 100% { stroke-opacity: 1; stroke-width: 3; }
+    50% { stroke-opacity: 0.3; stroke-width: 6; }
+  }
+  .diag-panel {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mission-target {
+    background: var(--bg-elevated);
+    border: 1px solid var(--primary);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .target-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .checklist-zones {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .zone-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    font-size: 0.84rem;
+  }
+  .zone-chip.done {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* ================= JEU 3 : LABO ADN & BIOMASSE ================= */
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .stacked-bar {
+    height: 28px;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .seg-bact { background: #2b7a4f; display: flex; align-items: center; justify-content: center; }
+  .seg-fungi { background: #c97a16; display: flex; align-items: center; justify-content: center; }
+  .seg-other { background: #5c6b73; display: flex; align-items: center; justify-content: center; }
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-right: 5px;
+  }
+
+  /* ================= ASSOCIATION & TEXTES A TROUS ================= */
+  .match-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .blank-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+    min-height: 36px;
+    padding: 2px 10px;
+    margin: 2px 4px;
+    border-bottom: 2.5px dashed var(--water);
+    background: var(--water-soft);
+    border-radius: 8px;
+    font-weight: 700;
+    color: var(--water);
+    cursor: pointer;
+    vertical-align: middle;
+  }
+  .blank-slot.filled {
+    border-bottom-style: solid;
+  }
+  .blank-slot.correct {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .blank-slot.wrong {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .chain-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* ================= MISSION SAUVEGARDE DES SOLS (SIMULATEUR) ================= */
+  .sim-hud {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .gauge-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .gauge-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .gauge-bar {
+    height: 8px;
+    background: var(--bg-subtle);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .gauge-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.5s ease, background-color 0.3s;
+  }
+  .sim-decision-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    background: var(--bg);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sim-decision-card:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--bg-elevated);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .impact-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .imp-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .imp-pos { background: var(--primary-soft); color: var(--primary); }
+  .imp-neg { background: var(--danger-soft); color: var(--danger); }
+
+  /* ================= MOTS FLÉCHÉS AGRONOMIQUES ================= */
+  .cw-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .cw-grid-wrap {
+    overflow-x: auto;
+    padding: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+  }
+  .cw-grid {
+    display: grid;
+    grid-template-columns: repeat(11, minmax(30px, 38px));
+    gap: 3px;
+    user-select: none;
+  }
+  .cw-cell {
+    aspect-ratio: 1 / 1;
+    border-radius: 6px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+    text-transform: uppercase;
+    transition: all 0.15s;
+  }
+  .cw-block {
+    background: transparent;
+  }
+  .cw-letter {
+    background: var(--bg-elevated);
+    border: 1.5px solid var(--border);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .cw-letter:hover {
+    border-color: var(--primary);
+  }
+  .cw-letter.in-word {
+    background: var(--primary-soft);
+    border-color: var(--primary-light);
+  }
+  .cw-letter.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+    transform: scale(1.06);
+    z-index: 2;
+  }
+  .cw-letter.solved {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+  .cw-letter.bad-cell {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+  .cw-num {
+    position: absolute;
+    top: 1px;
+    left: 3px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 1;
+    opacity: 0.85;
+  }
+  .cw-clues {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .cw-clue-item {
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 0.86rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+  }
+  .cw-clue-item.active {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .cw-clue-item.done {
+    opacity: 0.65;
+    text-decoration: line-through;
+  }
+  .v-kb {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 14px;
+    background: var(--bg);
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .v-kb-row {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+  }
+  .v-key {
+    min-width: 30px;
+    height: 38px;
+    padding: 0 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .v-key:active {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* ================= RAPPORT D'EXPERTISE (TEXTE A TROUS) ================= */
+  .report-sheet {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 18px;
+    font-size: 1.02rem;
+    line-height: 2.15;
+    margin-bottom: 14px;
+  }
+  .report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  /* ================= FICHES DE COURS ILLUSTREES ================= */
+  .memo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+  }
+  .memo-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .memo-num {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    border-radius: 6px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.8rem;
+    margin-right: 6px;
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .diag-layout { grid-template-columns: 1fr; }
+    .cw-layout { grid-template-columns: 1fr; }
+    .sim-hud { grid-template-columns: repeat(2, 1fr); }
+    .worm-companion { flex-direction: column; text-align: center; }
+    .worm-actions { justify-content: center; }
+  }
+  @media (max-width: 560px) {
+    .match-cols { grid-template-columns: 1fr; }
+    .options-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 1.3rem; }
+    .cw-grid { grid-template-columns: repeat(11, minmax(25px, 31px)); gap: 2px; }
+    .cw-cell { font-size: 0.85rem; }
+  }
+</style>
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <header id="topbar"></header>
+  <main id="app"></main>
+
+<script>
+/* ============================================================================
+   0. ANIMATION DE FOND D'ÉCRAN (RÉSEAU MYCÉLIEN, HUMUS & COURBES TOPOGRAPHIQUES)
+============================================================================ */
+(function initAmbientBackground() {
+  const canvas = document.getElementById('ambient-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let width = 0, height = 0;
+  let nodes = [];
+  let spores = [];
+  let time = 0;
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    const nodeCount = Math.min(34, Math.max(16, Math.floor((width * height) / 38000)));
+    nodes = Array.from({ length: nodeCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.28,
+      vy: (Math.random() - 0.5) * 0.28,
+      r: 1.8 + Math.random() * 2.2
+    }));
+    const sporeCount = Math.min(28, Math.max(12, Math.floor(width / 48)));
+    spores = Array.from({ length: sporeCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vy: -0.15 - Math.random() * 0.25,
+      sway: Math.random() * Math.PI * 2,
+      r: 1.5 + Math.random() * 2.5,
+      gold: Math.random() > 0.45
+    }));
+  }
+
+  function drawFrame() {
+    ctx.clearRect(0, 0, width, height);
+    const theme = document.documentElement.getAttribute('data-theme');
+    const isDark = theme === 'dark';
+    const isBio = theme === 'biodiversity';
+
+    // 1. Courbes de niveau topographiques très douces
+    ctx.lineWidth = isBio ? 1.5 : 1.2;
+    for (let k = 0; k < 4; k++) {
+      ctx.beginPath();
+      const baseY = height * (0.22 + k * 0.2);
+      ctx.strokeStyle = isDark
+        ? `rgba(62, 163, 107, ${0.055 - k * 0.008})`
+        : isBio
+          ? `rgba(31, 122, 62, ${0.095 - k * 0.012})`
+          : `rgba(27, 94, 58, ${0.055 - k * 0.008})`;
+      for (let x = 0; x <= width; x += 36) {
+        const y = baseY
+          + Math.sin(x * 0.0028 + time * 0.45 + k) * 28
+          + Math.cos(x * 0.0055 - time * 0.3 + k * 1.5) * 14;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    // 2. Réseau mycélien / hyphes fongiques du sol
+    const maxDist = isBio ? 195 : 175;
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      if (!reducedMotion) {
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > width) a.vx *= -1;
+        if (a.y < 0 || a.y > height) a.vy *= -1;
+      }
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < maxDist) {
+          const alpha = (1 - dist / maxDist) * (isDark ? 0.14 : (isBio ? 0.18 : 0.11));
+          ctx.strokeStyle = isDark
+            ? `rgba(82, 183, 127, ${alpha})`
+            : isBio
+              ? `rgba(46, 153, 82, ${alpha})`
+              : `rgba(43, 122, 79, ${alpha})`;
+          ctx.lineWidth = isBio ? 1.25 : 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+
+      ctx.fillStyle = isDark
+        ? 'rgba(82, 183, 127, 0.22)'
+        : isBio
+          ? 'rgba(31, 122, 62, 0.28)'
+          : 'rgba(27, 94, 58, 0.18)';
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 3. Particules d'humus et pollens dorés flottants
+    spores.forEach(p => {
+      if (!reducedMotion) {
+        p.y += p.vy;
+        p.sway += 0.015;
+        p.x += Math.sin(p.sway) * 0.25;
+        if (p.y < -10) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
+        }
+      }
+      ctx.fillStyle = p.gold
+        ? (isDark ? 'rgba(230, 157, 53, 0.24)' : 'rgba(200, 132, 20, 0.28)')
+        : (isDark ? 'rgba(200, 141, 97, 0.22)' : (isBio ? 'rgba(27, 124, 140, 0.22)' : 'rgba(124, 77, 43, 0.18)'));
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    if (!reducedMotion) {
+      time += 0.012;
+      requestAnimationFrame(drawFrame);
+    }
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  drawFrame();
+})();
+
+/* ============================================================================
+   1. UTILITAIRES, ÉTAT & SYNTHÈSE AUDIO DISCRÈTE
+============================================================================ */
+// Jeu Point & Click : Exploration du profil de sol & de sa faune vivante
+const POINT_CLICK_SPOTS = [
+  {
+    id: 'lombric',
+    label: 'Lombric anécique (Macrofaune)',
+    role: 'Ingénieur du sol',
+    detail: 'Creuse des galeries verticales profondes, brassant la matière organique et améliorant l’infiltration de l’eau et l’aération.',
+    cx: 155, cy: 235
+  },
+  {
+    id: 'mycelium',
+    label: 'Réseau mycélien & champignons',
+    role: 'Décomposeur & agrégateur',
+    detail: 'Ses filaments (hyphes) lient les particules minérales et la matière organique, stabilisant la structure du sol.',
+    cx: 310, cy: 165
+  },
+  {
+    id: 'collembole',
+    label: 'Collembole (Mésofaune 0,2–4 mm)',
+    role: 'Fragmentateur de litière',
+    detail: 'Vit dans la litière et les premiers centimètres : fragmente les débris végétaux et stimule l’activité microbienne.',
+    cx: 465, cy: 125
+  },
+  {
+    id: 'nematode',
+    label: 'Nématode (Microfaune < 0,2 mm)',
+    role: 'Régulateur du film d’eau',
+    detail: 'Se déplace dans l’eau des pores du sol et régule les populations de bactéries et de champignons.',
+    cx: 615, cy: 250
+  },
+  {
+    id: 'racines',
+    label: 'Racines & exsudats racinaires',
+    role: 'Alimentation en carbone',
+    detail: 'Nourrissent la rhizosphère en sucres et débris végétaux, moteur de la vie biologique et de la matière organique.',
+    cx: 245, cy: 315
+  },
+  {
+    id: 'nappe',
+    label: 'Eau souterraine & porosité',
+    role: 'Ressource à protéger',
+    detail: 'Un sol vivant et non compacté filtre l’eau, alors qu’un excès d’engrais minéraux ou d’imperméabilisation la menace.',
+    cx: 530, cy: 365
+  }
+];
+
+const WORM_LINES = [
+  'Salut ! Je suis Léo le Lombric. Sous tes pieds, des milliards d’organismes font vivre le sol : révise bien ce chapitre pour nous préserver !',
+  'Un sol couvert, peu travaillé et riche en matière organique, c’est le paradis pour moi et mes cousins. À toi de jouer sur les ateliers !',
+  'Attention aux engins lourds sur sol détrempé, aux ravines d’érosion et au bétonnage : chaque bonne réponse aide à protéger nos sols agricoles.'
+];
+
+// Nouveau Jeu : Rapport d'Expertise (Textes à trous multi-paragraphes)
+const REPORT_EXERCISES = [
+  {
+    ref: 'DOSSIER N°01 — DIAGNOSTIC PHYSIQUE & HYDRIQUE (PAS-DE-CALAIS & JURA)',
+    title: 'Compte-rendu d’inspection de parcelles exposées aux précipitations',
+    paragraphs: [
+      'Sur la parcelle de céréales d’hiver située en terrain {0} (région d’Hesdin), les fortes averses suivant le semis ont généré un intense {1}. L’eau a creusé une profonde {2} entaillant le sol bien en dessous de l’horizon de labour, nécessitant un apport de terre extérieure.',
+      'À l’inverse, sur les coteaux viticoles du Jura riches en {3} argileuses, l’infiltration prolongée de l’eau a créé un passage privilégié, déclenchant un {4} le long d’une surface de rupture.'
+    ],
+    ans: ['limoneux', 'ruissellement', 'ravine', 'marnes', 'glissement de terrain'],
+    distractors: ['sableux', 'lessivage', 'ornière', 'granites']
+  },
+  {
+    ref: 'DOSSIER N°02 — BILAN BIOLOGIQUE & MATIÈRE ORGANIQUE (RMQS / GIS SOL)',
+    title: 'Comparaison entre grandes cultures intensives et prairies permanentes',
+    paragraphs: [
+      'Les analyses de biomasse microbienne montrent que les grandes cultures intensives (Beauce, Champagne) présentent les taux les plus faibles de {0} et une quantité d’ADN inférieure à 6 µg/g. Leur profil est fortement dominé par les {1} (65 à 80 %).',
+      'Dans les prairies permanentes et zones d’élevage (Bretagne, Massif central), le sol reste {2} toute l’année et peu perturbé : il héberge une biomasse dense (> 14 µg/g) avec un équilibre entre bactéries et {3} (35 à 50 %). En culture intensive, le manque de régénération pousse à utiliser des engrais minéraux azotés, risquant de polluer les {4}.'
+    ],
+    ans: ['matière organique', 'bactéries', 'couvert', 'champignons', 'eaux souterraines'],
+    distractors: ['chlorure de sodium', 'nématodes', 'labouré', 'collemboles']
+  },
+  {
+    ref: 'DOSSIER N°03 — FONCIER AGRICOLE, ZAN 2050 & LITTORAL',
+    title: 'Pression urbaine et menaces chimiques sur les terres agricoles',
+    paragraphs: [
+      'En France, l’extension urbaine et les voies de communication entraînent chaque année la perte de {0} hectares de terres agricoles par imperméabilisation (soit près de 5 terrains de football par heure). Pour freiner cette {1}, l’État fixe l’objectif « Zéro Artificialisation Nette » ({2}) à l’horizon 2050.',
+      'Sur le littoral (comme après la tempête {3} en 2010), la submersion marine provoque une accumulation de {4}, rendant les parcelles temporairement impropres aux cultures.'
+    ],
+    ans: ['24 000', 'artificialisation', 'ZAN', 'Xynthia', 'chlorure de sodium'],
+    distractors: ['2 400', 'salinisation', 'PAC', 'Katrina']
+  }
+];
+
+// Nouveau Jeu : Mots Fléchés / Mots Croisés (Grille 11 x 11)
+const CROSSWORD_DATA = {
+  rows: 11,
+  cols: 11,
+  words: [
+    {
+      num: 1, dir: 'H', row: 1, col: 1, word: 'TASSEMENT',
+      clue: '1 Horizontal — Compression du sol par les pluies, le piétinement et les engins agricoles.'
+    },
+    {
+      num: 2, dir: 'V', row: 1, col: 4, word: 'EROSION',
+      clue: '2 Vertical — Menace principale qui dégrade les couches superficielles du sol.'
+    },
+    {
+      num: 3, dir: 'H', row: 3, col: 3, word: 'MARNES',
+      clue: '3 Horizontal — Roches argileuses du Jura sujettes aux glissements de terrain.'
+    },
+    {
+      num: 4, dir: 'V', row: 0, col: 8, word: 'XYNTHIA',
+      clue: '4 Vertical — Tempête de 2010 ayant provoqué la salinisation des terres côtières.'
+    },
+    {
+      num: 5, dir: 'H', row: 5, col: 1, word: 'HUMUS',
+      clue: '5 Horizontal — Fraction stable issue de la décomposition de la matière organique.'
+    },
+    {
+      num: 6, dir: 'V', row: 3, col: 6, word: 'LOMBRIC',
+      clue: '6 Vertical — Ver de terre appartenant à la macrofaune (4 à 80 mm).'
+    },
+    {
+      num: 7, dir: 'H', row: 7, col: 2, word: 'LIMON',
+      clue: '7 Horizontal — Texture de sol très sensible au creusement de ravines (Pas-de-Calais).'
+    },
+    {
+      num: 8, dir: 'H', row: 9, col: 5, word: 'ZAN',
+      clue: '8 Horizontal — Objectif « Zéro Artificialisation Nette » fixé pour 2050.'
+    },
+    {
+      num: 9, dir: 'V', row: 7, col: 9, word: 'ADN',
+      clue: '9 Vertical — Molécule dosée (µg/g de sol) pour mesurer la biomasse microbienne.'
+    }
+  ]
+};
+const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+const pick = (arr, n) => shuffle(arr).slice(0, n);
+const $ = sel => document.querySelector(sel);
+const el = (tag, cls, html) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (html != null) n.innerHTML = html;
+  return n;
+};
+
+const state = {
+  done: {},
+  best: 0,
+  sound: true,
+  wormLineIdx: 0,
+  theme: (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'slate'
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem('menaces_sol_1cgea_v2') || '{}');
+  Object.assign(state, saved);
+  if (state.theme === 'light') state.theme = 'slate';
+} catch (e) {}
+
+function saveState() {
+  try {
+    localStorage.setItem('menaces_sol_1cgea_v2', JSON.stringify(state));
+  } catch (e) {}
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+}
+applyTheme();
+
+// Synthétiseur audio Web Audio API sobre
+let audioCtx = null;
+function playTone(freq, dur, type = 'sine', delay = 0) {
+  if (!state.sound) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const t = audioCtx.currentTime + delay;
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.08, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + dur);
+  } catch (e) {}
+}
+const sfx = {
+  tap: () => playTone(520, 0.06, 'sine'),
+  ok: () => { playTone(587.33, 0.11, 'sine'); playTone(880, 0.16, 'sine', 0.09); },
+  err: () => playTone(210, 0.22, 'triangle'),
+  win: () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, 'sine', i * 0.1))
+};
+
+const totalScore = () => Object.values(state.done).reduce((acc, x) => acc + (x.pts || 0), 0);
+const completedCount = () => Object.values(state.done).filter(x => x.stars > 0).length;
+const renderStars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+
+function showFeedback(container, isOk, html) {
+  const fb = container.querySelector('.feedback');
+  if (!fb) return;
+  fb.className = `feedback show ${isOk ? 'ok' : 'err'}`;
+  fb.innerHTML = `<strong>${isOk ? 'Diagnostic validé :' : 'Observation à revoir :'}</strong> ${html}`;
+}
+
+function appendNextBtn(container, onNext, label = 'Continuer →') {
+  const target = container.querySelector('.card') || container;
+  const existing = target.querySelector('.next-action-btn');
+  if (existing) existing.remove();
+  const btn = el('button', 'btn btn-primary next-action-btn', label);
+  btn.style.marginTop = '14px';
+  btn.onclick = () => { sfx.tap(); onNext(); };
+  target.append(btn);
+}
+
+/* ============================================================================
+   2. DONNÉES PÉDAGOGIQUES COMPLÈTES DU COURS (1ère Bac Pro CGEA)
+============================================================================ */
+// 7 zones du diagnostic paysager HD
+const PARCEL_ZONES = {
+  orn: {
+    name: 'Ornières profondes (Tassement)',
+    threat: '1. Tassement du sol',
+    prompt: 'Repère la zone soumise au TASSEMENT (compression mécanique du sol).',
+    clue: 'Observe les traces de passage d’engins agricoles lourds sur sol humide.',
+    explain: 'Le tassement résulte de la compression du sol sous l’effet des précipitations, du piétinement (Homme et animaux) et des charges des engins agricoles (ex. ornières en parcelle cultivée, Lombard 2024).'
+  },
+  rav: {
+    name: 'Ravine d’érosion hydrique',
+    threat: '2. Érosion des couches superficielles',
+    prompt: 'Identifie l’ÉROSION HYDRIQUE entaillant profondément le sol limoneux.',
+    clue: 'Cherche une entaille creusée par le ruissellement après un semis.',
+    explain: 'L’érosion est la menace principale pesant sur le sol. En terrain limoneux (ex. Pas-de-Calais, Eimberck 2020), une seule saison pluvieuse creuse une ravine sous l’horizon de labour, obligeant à rapporter de la terre.'
+  },
+  gli: {
+    name: 'Glissement sur marnes argileuses',
+    threat: '3. Glissement de terrain',
+    prompt: 'Localise le GLISSEMENT DE TERRAIN affectant un coteau viticole.',
+    clue: 'Inspecte le coteau en pente où l’eau s’infiltre dans les marnes argileuses.',
+    explain: 'Un glissement de terrain est le déplacement de terrains meubles ou rocheux le long d’une surface de rupture. Sur coteaux argileux/marneux (ex. vignoble du Jura à Château-Chalon, 2021), l’infiltration d’eau fait lâcher la stabilisation.'
+  },
+  par: {
+    name: 'Parking enrobé imperméable',
+    threat: '4. Artificialisation des sols',
+    prompt: 'Pointe la surface ARTIFICIALISÉE (imperméabilisation totale).',
+    clue: 'Repère l’extension urbaine et les voies de communication revêtues d’enrobé.',
+    explain: 'L’artificialisation imperméabilise les sols (constructions, parkings, routes). En France, elle consomme ≈ 24 000 ha de terres agricoles par an (≈ 5 terrains de football par heure) et couvre déjà 8 % du territoire.'
+  },
+  enh: {
+    name: 'Stationnement enherbé perméable',
+    threat: '4 bis. Solution ZAN 2050',
+    prompt: 'Trouve l’aménagement urbain qui préserve la perméabilité (objectif ZAN 2050).',
+    clue: 'Compare les deux zones de stationnement : l’une laisse infiltrer l’eau et pousser l’herbe.',
+    explain: 'L’ensemencement des places de stationnement (dalles alvéolaires enherbées) limite l’imperméabilisation et s’inscrit dans l’objectif national « Zéro Artificialisation Nette des sols » (ZAN) en 2050.'
+  },
+  con: {
+    name: 'Panache industriel & retombées',
+    threat: '5. Contamination diffuse & locale',
+    prompt: 'Repère la source de CONTAMINATION DIFFUSE (dépôts atmosphériques).',
+    clue: 'Observe les émissions industrielles et urbaines transportées par l’air puis lessivées par la pluie.',
+    explain: 'La contamination diffuse provient des dépôts atmosphériques (NOx, SO2, COV, particules PM, retombées industrielles/urbaines, pesticides). En France, 9 500 sites pollués locaux font l’objet d’une remédiation (2021).'
+  },
+  sal: {
+    name: 'Terre côtière craquelée et blanchie',
+    threat: '8. Salinisation des sols',
+    prompt: 'Diagnostique la parcelle littorale victime de SALINISATION.',
+    clue: 'Observe la croûte blanche de sels (chlorure de sodium) près du littoral.',
+    explain: 'La salinisation est l’accumulation excessive de sels, notamment le chlorure de sodium (ex. terres agricoles submergées lors de la tempête Xynthia en 2010). Elle touche 1 milliard d’hectares dans le monde (~7 % des terres émergées).'
+  }
+};
+
+// Jeu 2 : Biodiversité du sol (tailles & rôles)
+const BIO_CATEGORIES = [
+  'Micro-organismes (bactéries, champignons, archées, algues)',
+  'Microfaune (< 0,2 mm)',
+  'Mésofaune (0,2 à 4 mm)',
+  'Macrofaune (4 à 80 mm)'
+];
+const BIO_ORGANISMS = [
+  { name: 'Bactéries', size: '≈ 1 à 5 µm', cat: 0, desc: '10⁸ à 10⁹ cellules/g de sol agricole. Minéralisent la matière organique.' },
+  { name: 'Champignons mycorhiziens', size: 'Hyphes microscopiques', cat: 0, desc: 'Dégradent la lignine et favorisent l’agrégation du sol (abondants en prairie : 35–50 % de l’ADN).' },
+  { name: 'Archées & Protozoaires', size: 'Microscopique', cat: 0, desc: 'Participent aux cycles de l’azote et régulent les populations bactériennes.' },
+  { name: 'Nématodes', size: '< 0,2 mm', cat: 1, desc: 'Vers microscopiques vivant dans le film d’eau du sol, régulateurs des micro-organismes.' },
+  { name: 'Tardigrades & Rotifères', size: '< 0,2 mm', cat: 1, desc: 'Microfaune aquatique des pores du sol, très sensible à l’humidité et au tassement.' },
+  { name: 'Collemboles', size: '0,2 – 4 mm', cat: 2, desc: 'Arthropodes fragmenteurs de litière, indicateurs de la qualité biologique des sols.' },
+  { name: 'Acariens & Enchytréides', size: '0,2 – 4 mm', cat: 2, desc: 'Mésofaune qui fragmente les débris végétaux et aère la microporosité.' },
+  { name: 'Lombrics (vers de terre)', size: '4 – 80 mm (et +)', cat: 3, desc: 'Ingénieurs du sol : galeries verticales, brassage argilo-humique, infiltration de l’eau.' },
+  { name: 'Coléoptères & Gastéropodes', size: '4 – 80 mm', cat: 3, desc: 'Macrofaune de surface et de litière qui recycle la matière organique fraîche.' }
+];
+
+// Jeu 3 : Laboratoire ADN & Biomasse microbienne
+const DNA_CASES = [
+  {
+    title: 'Échantillon A — Plaine de Beauce (Céréales intensives)',
+    dna: '< 6 µg d’ADN / g de sol (< 1 milliard de cellules/g)',
+    bact: 74, fungi: 15, other: 11,
+    q: 'Quel diagnostic agronomique correspond à ce profil microbien ?',
+    opts: [
+      'Grandes cultures intensives : sol pauvre en MO, fortement bactério-dominé (65–80 %) avec peu de champignons (10–20 %).',
+      'Prairie permanente d’élevage : équilibre bactéries / champignons et forte biomasse.',
+      'Vignoble enherbé sur coteau : biomasse maximale (> 14 µg/g).'
+    ],
+    ans: 0,
+    exp: 'En grandes cultures intensives (Beauce, Champagne), le travail du sol répété et les faibles restitutions de MO limitent la biomasse (< 6 µg/g) et défavorisent les champignons.'
+  },
+  {
+    title: 'Échantillon B — Bocage Breton / Massif Central',
+    dna: '> 14 µg d’ADN / g de sol (≈ +3 milliards de cellules/g)',
+    bact: 47, fungi: 43, other: 10,
+    q: 'Quel système agricole produit cet équilibre bactéries (40–55 %) / champignons (35–50 %) ?',
+    opts: [
+      'Prairie permanente / zone d’élevage : sol couvert toute l’année, alimenté en MO et peu perturbé.',
+      'Monoculture de maïs irrigué avec labour annuel.',
+      'Sol littoral touché par une submersion marine.'
+    ],
+    ans: 0,
+    exp: 'Les prairies permanentes (Bretagne, Massif central, piémonts) entretiennent des sols riches en MO et abritent une biomasse microbienne dense et équilibrée.'
+  },
+  {
+    title: 'Échantillon C — Coteau viticole / Arboriculture',
+    dna: '6 – 9 µg d’ADN / g de sol (≈ 1 à 2 milliards de cellules/g)',
+    bact: 62, fungi: 26, other: 12,
+    q: 'À quel système correspond ce profil intermédiaire (55–70 % bactéries, 20–30 % champignons) ?',
+    opts: [
+      'Vignoble / arboriculture (profil bactério-dominé avec champignons intermédiaires).',
+      'Forêt primaire ancienne non exploitée.',
+      'Parking imperméabilisé en zone périurbaine.'
+    ],
+    ans: 0,
+    exp: 'Les vignobles et vergers présentent un profil intermédiaire : 55–70 % de bactéries et 20–30 % de champignons.'
+  },
+  {
+    title: 'Conversion pédagogique RMQS / Gis Sol',
+    dna: 'Mesure laboratoire : 11 à 14 µg d’ADN / g de sol',
+    bact: 52, fungi: 38, other: 10,
+    q: 'Selon l’échelle de vulgarisation du cours, à combien de cellules bactériennes cela correspond-il ?',
+    opts: [
+      '≈ 2,5 à 3 milliards de cellules / g de sol',
+      '≈ 1 000 cellules / g de sol',
+      '≈ 500 milliards de cellules / g de sol'
+    ],
+    ans: 0,
+    exp: 'Échelle Gis Sol : < 6 µg/g ≈ < 1 Md ; 6–9 ≈ 1–2 Md ; 9–11 ≈ 2–2,5 Md ; 11–14 ≈ 2,5–3 Md ; > 14 µg/g ≈ +3 milliards de cellules/g.'
+  }
+];
+
+// Jeu 4 : Associations
+const MATCH_PAIRS = [
+  ['Objectif ZAN en 2050', 'Artificialisation des sols'],
+  ['Marnes argileuses du Jura (2021)', 'Glissement de terrain'],
+  ['1 milliard d’ha (≈ 7 % terres émergées)', 'Salinisation (NaCl)'],
+  ['Homogénéisation biotique', 'Baisse de biodiversité'],
+  ['Ornières après passage d’engins', 'Tassement du sol'],
+  ['Tempêtes de poussières (USA, 1930)', 'Érosion éolienne'],
+  ['9 500 sites recensés en France (2021)', 'Contamination locale'],
+  ['Excès d’engrais minéraux azotés', 'Pollution des eaux & baisse MO']
+];
+
+// Jeu 6 : Vrai / Faux avec graphiques intégrés
+const TF_ITEMS = [
+  {
+    q: 'En France, plus de la moitié des surfaces agricoles perdent plus de 5 tonnes de terre/ha/an par érosion hydrique.',
+    a: 1, // Faux
+    chart: 'brgm',
+    e: 'FAUX. D’après le graphique BRGM (2010), 65 % des surfaces en France se situent dans la tranche la plus faible (0 à 0,5 t/ha/an), même si des régions limoneuses comme la Normandie ou le Centre sont plus exposées.'
+  },
+  {
+    q: 'En France métropolitaine, les sols artificialisés représentent environ 8 % du territoire (contre 45 % de sols agricoles et 48 % de sols naturels).',
+    a: 0, // Vrai
+    chart: 'sdes',
+    e: 'VRAI (données SDES 2021). Même si 8 % peut sembler faible, cette surface augmente de 24 000 ha/an aux dépens des terres agricoles.'
+  },
+  {
+    q: 'La fabrication des engrais minéraux azotés est très consommatrice en énergie et leur excès peut polluer les eaux.',
+    a: 0,
+    e: 'VRAI. L’agriculture intensive épuise le sol en minéraux et MO ; compenser par un excès d’engrais minéraux entraîne un risque de pollution des eaux souterraines et de surface.'
+  },
+  {
+    q: 'Un sol nu, exportateur et intensément travaillé abrite davantage de vie microbienne qu’une prairie permanente.',
+    a: 1,
+    e: 'FAUX. C’est l’exact inverse : plus un sol est couvert, alimenté en matière organique et peu perturbé, plus il abrite de vie.'
+  },
+  {
+    q: 'Un glissement de terrain se produit le long d’une surface de rupture lorsque l’eau crée un passage privilégié.',
+    a: 0,
+    e: 'VRAI. C’est le mécanisme observé sur les coteaux marneux du Jura (Château-Chalon) après d’importants épisodes pluvieux.'
+  },
+  {
+    q: 'Les sols abritent environ un quart (25 %) de la biodiversité totale de la planète.',
+    a: 0,
+    e: 'VRAI. Cette biodiversité comprend les micro-organismes (bactéries, champignons, algues) ainsi que la micro, méso et macrofaune.'
+  }
+];
+
+// Jeu 7 : Réaction en chaîne
+const CHAIN_ITEMS = [
+  {
+    title: 'Processus d’érosion hydrique en terrain limoneux (Pas-de-Calais)',
+    steps: [
+      'Semis d’automne laissant un sol limoneux fin et peu couvert',
+      'Épisodes pluvieux intenses provoquant un fort ruissellement',
+      'Creusement d’une ravine entaillant le sol sous l’horizon de labour',
+      'Nécessité de rapporter de la terre prise ailleurs pour combler la ravine'
+    ]
+  },
+  {
+    title: 'Spirale de dégradation de la matière organique en culture intensive',
+    steps: [
+      'Succession rapide de cultures sans temps de régénération ni apport de MO',
+      'Chute de la biomasse microbienne et déclin de la vie du sol',
+      'Recours massif aux engrais minéraux azotés pour maintenir les rendements',
+      'Lessivage et pollution des eaux souterraines et de surface'
+    ]
+  },
+  {
+    title: 'Déclenchement d’un glissement de terrain sur coteau argileux',
+    steps: [
+      'Averses prolongées sur un coteau viticole riche en marnes argileuses',
+      'Infiltration profonde de l’eau créant un passage privilégié',
+      'Perte de cohésion le long d’une surface de rupture',
+      'Déplacement brutal des terrains meubles emportant les rangs de vigne'
+    ]
+  }
+];
+
+// Jeu 8 : Chiffres clés
+const NUMBERS_ITEMS = [
+  { q: 'Combien de menaces majeures liées aux activités humaines pèsent sur les sols selon le cours ?', opts: ['5 menaces', '8 menaces', '12 menaces'], a: 1, e: '8 menaces : tassement, érosion, glissements/inondations, artificialisation, contamination, baisse de biodiversité, baisse de MO, salinisation.' },
+  { q: 'Surface de terres agricoles artificialisées chaque année en France :', opts: ['2 400 ha/an', '24 000 ha/an', '240 000 ha/an'], a: 1, e: '≈ 24 000 hectares par an en France (2021).' },
+  { q: 'À combien de terrains de football par heure équivaut cette artificialisation annuelle ?', opts: ['≈ 5 terrains / heure', '≈ 25 terrains / heure', '≈ 100 terrains / heure'], a: 0, e: 'Près de 5 terrains de football par heure.' },
+  { q: 'Nombre de sites pollués recensés en France (2021) avec action de remédiation :', opts: ['950 sites', '9 500 sites', '95 000 sites'], a: 1, e: '9 500 sites pollués recensés sur le territoire métropolitain.' },
+  { q: 'Nombre de bactéries par gramme de sol agricole cité dans la littérature scientifique :', opts: ['10³ à 10⁴ / g', '10⁸ à 10⁹ / g', '10¹² à 10¹³ / g'], a: 1, e: '10⁸ à 10⁹ bactéries par gramme de sol (soit 100 millions à 1 milliard).' },
+  { q: 'Surface mondiale touchée par la salinisation des sols :', opts: ['100 millions d’ha (0,7 %)', '1 milliard d’ha (≈ 7 %)', '4 milliards d’ha (30 %)'], a: 1, e: '1 milliard d’hectares de la surface terrestre mondiale, soit environ 7 %.' }
+];
+
+// Jeu 9 : Cas pratiques d'exploitation
+const FIELD_CASES = [
+  {
+    ctx: 'Parcelle limoneuse en région d’Hesdin (Pas-de-Calais) : après un semis de céréale d’hiver, des pluies abondantes sont annoncées.',
+    q: 'Quelle mesure préventive limite le risque de ravine d’érosion ?',
+    opts: [
+      'Maintenir un couvert végétal / résidus en surface et éviter un lit de semences trop fin et battant.',
+      'Répéter plusieurs passages de rouleau lisse pour tasser la surface.',
+      'Travailler le sol dans le sens de la plus grande pente.'
+    ],
+    a: 0,
+    e: 'Un sol couvert et structuré absorbe l’énergie des gouttes de pluie et favorise l’infiltration plutôt que le ruissellement.'
+  },
+  {
+    ctx: 'Chantier de récolte d’automne : les sols sont détrempés après 60 mm de pluie.',
+    q: 'Quelle décision agronomique évite le tassement profond et les ornières ?',
+    opts: [
+      'Différer le chantier jusqu’au ressuyage du sol et utiliser des pneus basse pression.',
+      'Augmenter la vitesse d’avancement avec des bennes pleines.',
+      'Passer systématiquement au même endroit sans attendre.'
+    ],
+    a: 0,
+    e: 'La portance d’un sol humide est faible : attendre le ressuyage évite la destruction de la macroporosité et la formation d’ornières.'
+  },
+  {
+    ctx: 'Exploitation en grandes cultures (Beauce) présentant un taux de MO < 1,7 % et une biomasse microbienne faible (< 6 µg ADN/g).',
+    q: 'Quel levier permet de remonter durablement la matière organique et les champignons du sol ?',
+    opts: [
+      'Allonger la rotation, intégrer des couverts végétaux/prairies temporaires et restituer des produits résiduaires organiques.',
+      'Doubler la dose d’engrais minéraux azotés au printemps.',
+      'Laisser le sol nu tout l’hiver après un labour profond.'
+    ],
+    a: 0,
+    e: 'La matière organique provient de la transformation des débris végétaux par les organismes vivants du sol.'
+  },
+  {
+    ctx: 'Exploitation littorale en Charente-Maritime : une parcelle basse a été submergée par l’eau de mer lors d’une tempête hivernale.',
+    q: 'Quel diagnostic et quelle conduite adopter face au risque de salinisation ?',
+    opts: [
+      'Mesurer la conductivité / teneur en chlorure de sodium, favoriser le drainage des eaux douces de pluie et implanter des espèces tolérantes au sel.',
+      'Irriguer immédiatement avec de l’eau saumâtre.',
+      'Apporter de fortes doses de chlorure de potassium.'
+    ],
+    a: 0,
+    e: 'L’excès de chlorure de sodium déstructure les argiles et bloque l’alimentation en eau des plantes (effet osmotique).'
+  }
+];
+
+/* ============================================================================
+   3. MOTEUR DU JEU 1 : DIAGNOSTIC PAYSAGER & PÉDOLOGIQUE HD
+============================================================================ */
+function buildLandscapeSVG() {
+  return `
+  <svg viewBox="0 0 800 470" class="map-svg" role="img" aria-label="Carte agronomique interactive des 7 menaces du sol">
+    <defs>
+      <!-- Ciel réaliste -->
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#2c5364"/>
+        <stop offset="55%" stop-color="#5b8fa8"/>
+        <stop offset="100%" stop-color="#c9dce4"/>
+      </linearGradient>
+      <!-- Reliefs & Sols -->
+      <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#5a7d4c"/>
+        <stop offset="100%" stop-color="#3e5c34"/>
+      </linearGradient>
+      <linearGradient id="fieldGreen" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#6e9947"/>
+        <stop offset="100%" stop-color="#4e7530"/>
+      </linearGradient>
+      <linearGradient id="loamSoil" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#b89868"/>
+        <stop offset="100%" stop-color="#8c6d42"/>
+      </linearGradient>
+      <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#1b4f72"/>
+        <stop offset="100%" stop-color="#2e86c1"/>
+      </linearGradient>
+      <!-- Texture craquelée salinisation -->
+      <pattern id="saltCrack" width="24" height="24" patternUnits="userSpaceOnUse">
+        <rect width="24" height="24" fill="#dfd5c0"/>
+        <path d="M0 12 L10 8 L24 14 M12 0 L10 8 L15 24" stroke="#8c7b60" stroke-width="1.2" fill="none"/>
+        <circle cx="7" cy="6" r="2.2" fill="#ffffff" opacity="0.85"/>
+        <circle cx="18" cy="17" r="2.8" fill="#ffffff" opacity="0.9"/>
+      </pattern>
+      <!-- Texture dalles enherbées ZAN -->
+      <pattern id="grassGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+        <rect width="16" height="16" fill="#4f8a3e"/>
+        <rect x="2" y="2" width="5" height="5" fill="#aeb5bc" rx="1"/>
+        <rect x="9" y="2" width="5" height="5" fill="#aeb5bc" rx="1"/>
+        <rect x="2" y="9" width="5" height="5" fill="#aeb5bc" rx="1"/>
+        <rect x="9" y="9" width="5" height="5" fill="#aeb5bc" rx="1"/>
+      </pattern>
+      <!-- Panache fumée -->
+      <linearGradient id="smokeGrad" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0%" stop-color="#555e66" stop-opacity="0.85"/>
+        <stop offset="100%" stop-color="#9aa5b1" stop-opacity="0.1"/>
+      </linearGradient>
+    </defs>
+
+    <!-- 1. CIEL & HORIZON -->
+    <rect width="800" height="165" fill="url(#skyGrad)"/>
+    <!-- Nuages orageux à droite sur le coteau -->
+    <path d="M470 42 Q500 18 545 32 Q595 12 645 36 Q695 22 735 48 Q750 72 710 78 L475 78 Q445 68 470 42 Z" fill="#3a4a58" opacity="0.85"/>
+    <!-- Collines arrière-plan -->
+    <path d="M0 155 Q140 112 290 142 T560 125 L800 92 L800 175 L0 175 Z" fill="url(#hillGrad)"/>
+
+    <!-- 2. ZONE CONTAMINATION DIFFUSE & LOCALE (Arrière-plan gauche : usine + retombées) -->
+    <g class="zone-hit" data-z="con">
+      <!-- Bâtiment industriel & cheminées -->
+      <rect x="34" y="108" width="68" height="44" fill="#48525c" stroke="#2c333a" stroke-width="1.5"/>
+      <polygon points="34,108 51,95 68,108 85,95 102,108" fill="#343c44"/>
+      <rect x="46" y="74" width="10" height="34" fill="#636e78"/>
+      <rect x="78" y="68" width="12" height="40" fill="#636e78"/>
+      <!-- Panache atmosphérique & dépôt humide -->
+      <path d="M51 70 Q95 38 175 46 Q235 52 275 88 L220 112 Q155 82 88 72 Z" fill="url(#smokeGrad)"/>
+      <g stroke="#d9edff" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.85">
+        <line x1="165" y1="68" x2="152" y2="128"/>
+        <line x1="190" y1="72" x2="177" y2="132"/>
+        <line x1="215" y1="78" x2="202" y2="136"/>
+      </g>
+      <circle cx="172" cy="62" r="9" fill="#b83227" stroke="#fff" stroke-width="1.5"/>
+      <text x="172" y="65" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">NOx</text>
+      <circle cx="204" cy="72" r="9" fill="#b83227" stroke="#fff" stroke-width="1.5"/>
+      <text x="204" y="75" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">PM</text>
+      <ellipse class="pulse-ring" cx="125" cy="96" rx="75" ry="38"/>
+    </g>
+
+    <!-- 3. SOCLE AGRICOLE PRINCIPAL -->
+    <rect x="0" y="160" width="800" height="310" fill="#7c9a54"/>
+
+    <!-- 4. ZONE TASSEMENT : PARCELLE CÉRÉALIÈRE AVEC ORNIÈRES PROFONDES -->
+    <g class="zone-hit" data-z="orn">
+      <polygon points="0,165 265,165 245,305 0,305" fill="url(#fieldGreen)" stroke="#3f5e26" stroke-width="1.5"/>
+      <!-- Rangs de semis -->
+      <g stroke="#8ab858" stroke-width="1.5" opacity="0.7">
+        <line x1="15" y1="175" x2="5" y2="295"/><line x1="35" y1="175" x2="25" y2="295"/>
+        <line x1="135" y1="175" x2="125" y2="295"/><line x1="165" y1="175" x2="155" y2="295"/>
+        <line x1="195" y1="175" x2="185" y2="295"/><line x1="225" y1="175" x2="215" y2="295"/>
+      </g>
+      <!-- Ornières profondes remplies d'eau boueuse -->
+      <path d="M62 172 C58 215, 72 255, 52 300" stroke="#4a2e16" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M62 172 C58 215, 72 255, 52 300" stroke="#6d8ea0" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.8"/>
+      <path d="M98 172 C94 215, 108 255, 88 300" stroke="#4a2e16" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M98 172 C94 215, 108 255, 88 300" stroke="#6d8ea0" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.8"/>
+      <!-- Tracteur lourd stylisé -->
+      <g transform="translate(115, 195)">
+        <rect x="8" y="8" width="26" height="14" rx="3" fill="#1b5e3a"/>
+        <rect x="12" y="0" width="14" height="10" rx="2" fill="#2d3748"/>
+        <circle cx="14" cy="24" r="8" fill="#1a202c" stroke="#eab308" stroke-width="2"/>
+        <circle cx="32" cy="26" r="6" fill="#1a202c" stroke="#eab308" stroke-width="2"/>
+      </g>
+      <ellipse class="pulse-ring" cx="110" cy="235" rx="85" ry="52"/>
+    </g>
+
+    <!-- 5. ZONE ÉROSION HYDRIQUE : SOL LIMONEUX & RAVINE ENTAILLANT LE PROFIL -->
+    <g class="zone-hit" data-z="rav">
+      <polygon points="265,165 520,165 510,305 245,305" fill="url(#loamSoil)" stroke="#6e5330" stroke-width="1.5"/>
+      <!-- Pluie battante -->
+      <g stroke="#7cc4fa" stroke-width="1.8" opacity="0.85">
+        <line x1="310" y1="130" x2="302" y2="155"/><line x1="345" y1="125" x2="337" y2="150"/>
+        <line x1="380" y1="132" x2="372" y2="157"/><line x1="415" y1="128" x2="407" y2="153"/>
+      </g>
+      <!-- Ravine profonde en zigzag avec berges érodées -->
+      <path d="M335 170 L368 198 L346 225 L396 258 L382 298" stroke="#4d2c12" stroke-width="24" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M335 170 L368 198 L346 225 L396 258 L382 298" stroke="#754722" stroke-width="14" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <!-- Filet d'eau de ruissellement chargé de limons -->
+      <path d="M335 170 L368 198 L346 225 L396 258 L382 298" stroke="#5fa8d3" stroke-width="4" fill="none" stroke-linejoin="round"/>
+      <ellipse class="pulse-ring" cx="375" cy="235" rx="85" ry="54"/>
+    </g>
+
+    <!-- 6. ZONE GLISSEMENT DE TERRAIN : COTEAU VITICOLE SUR MARNES ARGILEUSES -->
+    <g class="zone-hit" data-z="gli">
+      <!-- Coteau en pente -->
+      <polygon points="520,165 800,92 800,305 510,305" fill="#688c3e" stroke="#435e24" stroke-width="1.5"/>
+      <!-- Rangs de vigne en haut du coteau -->
+      <g stroke="#2f4f1c" stroke-width="3" stroke-dasharray="6 4">
+        <line x1="540" y1="175" x2="780" y2="115"/>
+        <line x1="555" y1="192" x2="785" y2="134"/>
+        <line x1="570" y1="209" x2="790" y2="153"/>
+      </g>
+      <!-- Niche d'arrachement & coulée de marnes argileuses -->
+      <path d="M615 190 Q665 172 725 195 L755 275 Q685 292 605 272 Z" fill="#a8906c" stroke="#5c4628" stroke-width="2.5"/>
+      <!-- Surface de rupture -->
+      <path d="M615 190 Q665 172 725 195" stroke="#3e2712" stroke-width="5" fill="none"/>
+      <!-- Ceps de vigne couchés/emportés -->
+      <path d="M645 225 L665 235 M685 215 L705 230 M660 255 L685 262" stroke="#2f4f1c" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse class="pulse-ring" cx="675" cy="230" rx="82" ry="52"/>
+    </g>
+
+    <!-- 7. ZONE SALINISATION : LITTORAL & PARCELLE SUBMERGÉE -->
+    <g class="zone-hit" data-z="sal">
+      <!-- Mer / Estuaire -->
+      <polygon points="0,305 130,305 105,470 0,470" fill="url(#seaGrad)"/>
+      <path d="M12 345 Q35 338 58 345 T104 345 M8 395 Q32 388 56 395 T98 395" stroke="#a9d6e5" stroke-width="2" fill="none"/>
+      <!-- Parcelle littorale craquelée blanchie par le NaCl -->
+      <polygon points="130,305 295,305 295,470 105,470" fill="url(#saltCrack)" stroke="#8c7b60" stroke-width="1.5"/>
+      <text x="205" y="388" text-anchor="middle" fill="#5c4d36" font-size="11" font-weight="bold">NaCl</text>
+      <ellipse class="pulse-ring" cx="205" cy="388" rx="75" ry="55"/>
+    </g>
+
+    <!-- BÂTIMENTS D'EXPLOITATION / ZONE PÉRIURBAINE (Décor neutre) -->
+    <g>
+      <rect x="312" y="325" width="76" height="54" fill="#d97757" stroke="#7c3a24" stroke-width="1.5"/>
+      <polygon points="306,325 350,298 394,325" fill="#8c3b2a"/>
+      <rect x="338" y="348" width="22" height="31" fill="#5c3a21"/>
+      <!-- Route départementale -->
+      <rect x="295" y="438" width="505" height="32" fill="#3b4248"/>
+      <line x1="305" y1="454" x2="790" y2="454" stroke="#facc15" stroke-width="2.5" stroke-dasharray="14 10"/>
+    </g>
+
+    <!-- 8. ZONE ARTIFICIALISATION : PARKING BITUMÉ IMPERMÉABLE -->
+    <g class="zone-hit" data-z="par">
+      <rect x="412" y="318" width="175" height="106" rx="4" fill="#525860" stroke="#2d3238" stroke-width="2"/>
+      <!-- Marquage au sol -->
+      <g stroke="#ffffff" stroke-width="2" opacity="0.85">
+        <line x1="445" y1="324" x2="445" y2="365"/><line x1="480" y1="324" x2="480" y2="365"/>
+        <line x1="515" y1="324" x2="515" y2="365"/><line x1="550" y1="324" x2="550" y2="365"/>
+        <line x1="445" y1="380" x2="445" y2="418"/><line x1="480" y1="380" x2="480" y2="418"/>
+        <line x1="515" y1="380" x2="515" y2="418"/><line x1="550" y1="380" x2="550" y2="418"/>
+      </g>
+      <!-- Voitures -->
+      <rect x="452" y="330" width="20" height="30" rx="4" fill="#dc2626"/>
+      <rect x="522" y="384" width="20" height="30" rx="4" fill="#e2e8f0"/>
+      <ellipse class="pulse-ring" cx="500" cy="371" rx="76" ry="44"/>
+    </g>
+
+    <!-- 9. ZONE SOLUTION ZAN 2050 : STATIONNEMENT ENHERBÉ PERMÉABLE -->
+    <g class="zone-hit" data-z="enh">
+      <rect x="605" y="318" width="175" height="106" rx="4" fill="url(#grassGrid)" stroke="#2b5922" stroke-width="2"/>
+      <!-- Bordures béton perméables -->
+      <g stroke="#e2e8f0" stroke-width="2.5">
+        <line x1="640" y1="324" x2="640" y2="368"/><line x1="675" y1="324" x2="675" y2="368"/>
+        <line x1="710" y1="324" x2="710" y2="368"/><line x1="745" y1="324" x2="745" y2="368"/>
+      </g>
+      <rect x="682" y="330" width="20" height="30" rx="4" fill="#2563eb"/>
+      <ellipse class="pulse-ring" cx="692" cy="371" rx="76" ry="44"/>
+    </g>
+  </svg>`;
+}
+
+function runParcelDiagnostic(container, onFinish) {
+  const keys = shuffle(Object.keys(PARCEL_ZONES));
+  let idx = 0;
+  let errors = 0;
+  let pts = 0;
+  let hintUsed = false;
+  let locked = false;
+
+  container.innerHTML = `
+    <div class="card">
+      <div class="diag-layout">
+        <div>
+          <div class="map-frame" id="map-box">${buildLandscapeSVG()}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:8px;">
+            <span class="muted">Cliquez directement sur la zone correspondante de la carte paysagère.</span>
+            <button class="icon-btn" id="btn-hint">Activer le repérage visuel (-5 pts)</button>
+          </div>
+        </div>
+        <div class="diag-panel">
+          <div class="mission-target">
+            <div class="target-label" id="diag-step">Relevé terrain 1 / ${keys.length}</div>
+            <h3 id="diag-prompt" style="margin:6px 0 4px;"></h3>
+            <p class="muted" id="diag-clue" style="margin:0;font-size:0.85rem;"></p>
+          </div>
+          <div class="feedback" id="diag-fb" style="margin-top:0;"></div>
+          <div>
+            <div style="font-size:0.8rem;font-weight:700;color:var(--ink-muted);margin-bottom:6px;text-transform:uppercase;">Avancement du relevé</div>
+            <div class="checklist-zones" id="diag-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const mapBox = $('#map-box');
+  const svg = mapBox.querySelector('svg');
+  const listEl = $('#diag-list');
+
+  function renderChecklist() {
+    listEl.innerHTML = keys.map((k, i) => {
+      const done = i < idx;
+      return `<div class="zone-chip ${done ? 'done' : ''}">
+        <span>${done ? PARCEL_ZONES[k].threat : `Relevé n°${i + 1}`}</span>
+        <span>${done ? 'Validé' : (i === idx ? 'En cours' : 'En attente')}</span>
+      </div>`;
+    }).join('');
+  }
+
+  function loadTarget() {
+    if (idx >= keys.length) return onFinish(errors, pts);
+    locked = false;
+    hintUsed = false;
+    mapBox.classList.remove('show-hints');
+    const z = PARCEL_ZONES[keys[idx]];
+    $('#diag-step').textContent = `Relevé terrain ${idx + 1} / ${keys.length}`;
+    $('#diag-prompt').textContent = z.prompt;
+    $('#diag-clue').textContent = `Indice d'observation : ${z.clue}`;
+    const fb = $('#diag-fb');
+    fb.className = 'feedback';
+    const oldBtn = container.querySelector('.next-action-btn');
+    if (oldBtn) oldBtn.remove();
+    renderChecklist();
+  }
+
+  $('#btn-hint').onclick = () => {
+    hintUsed = true;
+    mapBox.classList.add('show-hints');
+    sfx.tap();
+  };
+
+  svg.querySelectorAll('.zone-hit').forEach(node => {
+    node.onclick = () => {
+      if (locked) return;
+      const clickedKey = node.dataset.z;
+      const expectedKey = keys[idx];
+      if (clickedKey === expectedKey) {
+        locked = true;
+        node.classList.add('found');
+        pts += hintUsed ? 5 : 10;
+        sfx.ok();
+        showFeedback(container.querySelector('.diag-panel'), true, PARCEL_ZONES[clickedKey].explain);
+        idx++;
+        renderChecklist();
+        const btn = el('button', 'btn btn-primary next-action-btn', idx >= keys.length ? 'Clôturer le relevé →' : 'Relevé suivant →');
+        btn.onclick = () => { sfx.tap(); loadTarget(); };
+        container.querySelector('.diag-panel').append(btn);
+      } else {
+        errors++;
+        sfx.err();
+        showFeedback(
+          container.querySelector('.diag-panel'),
+          false,
+          `Cette zone correspond à : <strong>${PARCEL_ZONES[clickedKey].name}</strong>. Relisez la consigne du relevé en cours.`
+        );
+      }
+    };
+  });
+
+  loadTarget();
+}
+
+/* ============================================================================
+   3B. MOTEUR POINT & CLICK : EXPLORATION DU PROFIL DE SOL VIVANT
+============================================================================ */
+function buildSoilProfileSVG() {
+  return `
+  <svg viewBox="0 0 800 430" class="pnc-svg" role="img" aria-label="Coupe interactive du profil de sol et de sa biodiversité">
+    <defs>
+      <linearGradient id="pncSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#87ceeb"/>
+        <stop offset="100%" stop-color="#e0f2fe"/>
+      </linearGradient>
+      <linearGradient id="pncTopSoil" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#5c3a21"/>
+        <stop offset="100%" stop-color="#452915"/>
+      </linearGradient>
+      <linearGradient id="pncSubSoil" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#7c5332"/>
+        <stop offset="100%" stop-color="#5e3d24"/>
+      </linearGradient>
+      <linearGradient id="pncAquifer" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1d6fa8"/>
+        <stop offset="100%" stop-color="#134e78"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Ciel et couvert végétal de surface -->
+    <rect width="800" height="92" fill="url(#pncSky)"/>
+    <path d="M0 78 Q80 48 160 76 T320 72 T480 75 T640 68 T800 76 L800 95 L0 95 Z" fill="#2e7d32"/>
+    <rect x="0" y="88" width="800" height="10" fill="#3b5e2b"/>
+
+    <!-- Horizon humifère / superficiel -->
+    <rect x="0" y="98" width="800" height="122" fill="url(#pncTopSoil)"/>
+    <!-- Horizon profond -->
+    <rect x="0" y="220" width="800" height="125" fill="url(#pncSubSoil)"/>
+    <!-- Nappe / profondeur -->
+    <rect x="0" y="345" width="800" height="85" fill="url(#pncAquifer)"/>
+    <path d="M0 362 Q100 354 200 362 T400 362 T600 362 T800 362" stroke="#90cdf4" stroke-width="2" fill="none" opacity="0.6"/>
+
+    <!-- Étiquettes d'horizons -->
+    <text x="16" y="116" fill="#f8fafc" font-size="11" font-weight="700" opacity="0.8">HORIZON DE SURFACE (LITIÈRE & MO)</text>
+    <text x="16" y="238" fill="#f8fafc" font-size="11" font-weight="700" opacity="0.8">HORIZON PROFOND & GALERIES</text>
+    <text x="16" y="362" fill="#e0f2fe" font-size="11" font-weight="700" opacity="0.85">INFILTRATION & EAU SOUTERRAINE</text>
+
+    <!-- Galerie du lombric -->
+    <path d="M155 98 C135 150, 185 190, 155 245 C135 285, 165 315, 155 342" stroke="#2c190c" stroke-width="11" fill="none" stroke-linecap="round"/>
+
+    <!-- Réseau mycélien -->
+    <g stroke="#f8fafc" stroke-width="1.6" fill="none" opacity="0.75">
+      <path d="M275 145 Q310 165 345 150 M310 165 Q300 190 335 200 M310 165 L285 195"/>
+    </g>
+
+    <!-- Système racinaire -->
+    <g stroke="#d9b382" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M245 96 C240 160, 220 220, 245 315"/>
+      <path d="M242 175 C210 210, 195 250, 210 295" stroke-width="2"/>
+      <path d="M244 205 C270 240, 285 275, 275 318" stroke-width="2"/>
+    </g>
+
+    <!-- Points d'intérêt cliquables -->
+    ${POINT_CLICK_SPOTS.map((sp, i) => `
+      <g class="pnc-spot" data-spot="${sp.id}" transform="translate(${sp.cx}, ${sp.cy})">
+        <circle r="22" fill="rgba(255, 214, 102, 0.25)"/>
+        <circle class="pnc-marker" r="14" fill="#f59e0b" stroke="#16221b" stroke-width="2.5"/>
+        <text x="0" y="5" text-anchor="middle" fill="#16221b" font-size="12" font-weight="800">${i + 1}</text>
+      </g>
+    `).join('')}
+  </svg>`;
+}
+
+function runPointAndClickGame(container, onFinish) {
+  const foundSet = new Set();
+  let inspectCount = 0;
+
+  container.innerHTML = `
+    <div class="card">
+      <div class="step-bar">
+        <span id="pnc-counter">0 / ${POINT_CLICK_SPOTS.length} éléments explorés</span>
+        <span>Cliquez sur chaque repère numéroté dans le profil de sol</span>
+      </div>
+      <div class="pnc-stage-wrap" id="pnc-svg-box">${buildSoilProfileSVG()}</div>
+      <div class="pnc-hud-bar" id="pnc-inspector">
+        <div>
+          <strong style="color:var(--primary);">Loupe d'observation active :</strong>
+          <span class="muted"> Cliquez sur l’un des 6 repères du profil de sol pour découvrir son rôle.</span>
+        </div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  `;
+
+  const svg = $('#pnc-svg-box svg');
+  const inspector = $('#pnc-inspector');
+
+  svg.querySelectorAll('.pnc-spot').forEach(spotEl => {
+    spotEl.onclick = () => {
+      const id = spotEl.dataset.spot;
+      const data = POINT_CLICK_SPOTS.find(x => x.id === id);
+      if (!data) return;
+
+      inspectCount++;
+      foundSet.add(id);
+      spotEl.classList.add('spotted');
+      sfx.tap();
+
+      inspector.innerHTML = `
+        <div style="flex:1;min-width:240px;">
+          <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:var(--primary);">${data.role}</div>
+          <h3 style="margin:2px 0 4px;">${data.label}</h3>
+          <p style="margin:0;font-size:0.93rem;">${data.detail}</p>
+        </div>
+        <span class="stat-pill">${foundSet.size} / ${POINT_CLICK_SPOTS.length} découverts</span>
+      `;
+
+      $('#pnc-counter').textContent = `${foundSet.size} / ${POINT_CLICK_SPOTS.length} éléments explorés`;
+
+      if (foundSet.size === POINT_CLICK_SPOTS.length && !container.querySelector('.next-action-btn')) {
+        sfx.ok();
+        const extraClicks = Math.max(0, inspectCount - POINT_CLICK_SPOTS.length);
+        const pts = Math.max(20, 40 - extraClicks * 2);
+        showFeedback(container, true, 'Vous avez exploré l’ensemble du profil de sol et compris le rôle de chaque acteur biologique.');
+        appendNextBtn(container, () => onFinish(0, pts), 'Valider l’exploration →');
+      }
+    };
+  });
+}
+
+// Moteur générique de QCM / Vrai-Faux avec schémas statistiques optionnels
+function buildCourseChartHTML(chartKey) {
+  if (chartKey === 'brgm') {
+    return `
+      <div class="context-box" style="margin-top:10px;">
+        <strong>Repère BRGM (2010) — Érosion hydrique en France :</strong>
+        <div class="bar-chart" style="margin:8px 0 4px;">
+          <div class="stacked-bar">
+            <div class="seg-bact" style="width:65%;">65 % (0–0,5 t/ha/an)</div>
+            <div class="seg-fungi" style="width:17%;">17 %</div>
+            <div class="seg-other" style="width:18%;">18 % (&gt;2 t/ha/an)</div>
+          </div>
+        </div>
+        <span class="muted" style="font-size:0.8rem;">La majorité du territoire reste à faible perte annuelle, mais certaines zones limoneuses sont vulnérables.</span>
+      </div>
+    `;
+  }
+  if (chartKey === 'sdes') {
+    return `
+      <div class="context-box" style="margin-top:10px;">
+        <strong>Repère SDES (2021) — Occupation physique des sols en France :</strong>
+        <div class="bar-chart" style="margin:8px 0 4px;">
+          <div class="stacked-bar">
+            <div class="seg-bact" style="width:48%;">Naturels 48 %</div>
+            <div class="seg-fungi" style="width:44%;">Agricoles 45 %</div>
+            <div class="seg-other" style="width:8%;">8 %</div>
+          </div>
+        </div>
+        <span class="muted" style="font-size:0.8rem;">Les sols artificialisés représentent 8 % du territoire et progressent d’environ 24 000 ha/an.</span>
+      </div>
+    `;
+  }
+  return '';
+}
+
+function runQuizEngine(container, items, onFinish, keepOrder = false) {
+  let idx = 0, errors = 0, pts = 0;
+
+  function showQuestion() {
+    if (idx >= items.length) return onFinish(errors, pts);
+    const item = items[idx];
+    const order = keepOrder ? item.opts.map((_, k) => k) : shuffle(item.opts.map((_, k) => k));
+    let locked = false, tries = 0;
+
+    container.innerHTML = `
+      <div class="card">
+        <div class="step-bar">
+          <span>Question ${idx + 1} sur ${items.length}</span>
+          <span>Score actuel : ${pts} pts</span>
+        </div>
+        ${item.ctx ? `<div class="context-box">${item.ctx}</div>` : ''}
+        <h2 style="font-weight:700;">${item.q}</h2>
+        <div class="options-grid" id="quiz-opts"></div>
+        ${item.chart ? buildCourseChartHTML(item.chart) : ''}
+        <div class="feedback"></div>
+      </div>
+    `;
+
+    const optsEl = $('#quiz-opts');
+    order.forEach(optIdx => {
+      const btn = el('button', 'btn opt-btn', item.opts[optIdx]);
+      btn.onclick = () => {
+        if (locked || btn.disabled) return;
+        if (optIdx === item.a) {
+          locked = true;
+          btn.classList.add('correct');
+          pts += tries ? 5 : 10;
+          sfx.ok();
+          showFeedback(container, true, item.e);
+          idx++;
+          appendNextBtn(container, showQuestion, idx >= items.length ? 'Terminer le module →' : 'Question suivante →');
+        } else {
+          errors++;
+          tries++;
+          btn.classList.add('wrong');
+          btn.disabled = true;
+          sfx.err();
+          showFeedback(container, false, 'Cette proposition ne correspond pas aux données du cours. Essayez une autre réponse.');
+        }
+      };
+      optsEl.append(btn);
+    });
+  }
+
+  showQuestion();
+}
+
+// Laboratoire interactif : Biomasse microbienne & ADN du sol (RMQS / Gis Sol)
+function runDNALab(container, onFinish) {
+  let idx = 0, errors = 0, pts = 0;
+
+  function showCase() {
+    if (idx >= DNA_CASES.length) return onFinish(errors, pts);
+    const c = DNA_CASES[idx];
+    const order = shuffle(c.opts.map((_, k) => k));
+    let locked = false, tries = 0;
+
+    container.innerHTML = `
+      <div class="card">
+        <div class="step-bar">
+          <span>Analyse ${idx + 1} sur ${DNA_CASES.length} · Protocole RMQS / Gis Sol</span>
+          <span>Biomasse : ${c.dna}</span>
+        </div>
+        <h2>${c.title}</h2>
+        <p class="muted">Répartition relative de l’ADN microbien mesuré :</p>
+        <div class="bar-chart">
+          <div class="stacked-bar">
+            <div class="seg-bact" style="width:${c.bact}%;">Bactéries ${c.bact}%</div>
+            <div class="seg-fungi" style="width:${c.fungi}%;">Champignons ${c.fungi}%</div>
+            <div class="seg-other" style="width:${c.other}%;">Autres ${c.other}%</div>
+          </div>
+        </div>
+        <div class="legend-row" style="margin-bottom:14px;">
+          <span><i class="dot" style="background:#2b7a4f;"></i>Bactéries</span>
+          <span><i class="dot" style="background:#c97a16;"></i>Champignons</span>
+          <span><i class="dot" style="background:#5c6b73;"></i>Archées / Protistes / Algues</span>
+        </div>
+        <h3 style="margin-bottom:8px;">${c.q}</h3>
+        <div class="options-grid" id="dna-opts"></div>
+        <div class="feedback"></div>
+      </div>
+    `;
+
+    const optsEl = $('#dna-opts');
+    order.forEach(optIdx => {
+      const btn = el('button', 'btn opt-btn', c.opts[optIdx]);
+      btn.onclick = () => {
+        if (locked || btn.disabled) return;
+        if (optIdx === c.ans) {
+          locked = true;
+          btn.classList.add('correct');
+          pts += tries ? 8 : 15;
+          sfx.ok();
+          showFeedback(container, true, c.exp);
+          idx++;
+          appendNextBtn(container, showCase, idx >= DNA_CASES.length ? 'Terminer le laboratoire →' : 'Analyse suivante →');
+        } else {
+          errors++;
+          tries++;
+          btn.classList.add('wrong');
+          btn.disabled = true;
+          sfx.err();
+          showFeedback(container, false, 'Relisez le profil d’ADN et comparez aux systèmes agricoles du cours.');
+        }
+      };
+      optsEl.append(btn);
+    });
+  }
+
+  showCase();
+}
+
+// Jeu d'association : Relier chaque marqueur / exemple à la menace correspondante
+function runMatchGame(container, pairs, onFinish) {
+  let errors = 0, pts = 0, selectedLeft = null, matchedCount = 0;
+
+  container.innerHTML = `
+    <div class="card">
+      <div class="step-bar">
+        <span>Association (${matchedCount} / ${pairs.length} paires validées)</span>
+        <span>Sélectionnez un élément à gauche puis son correspondant à droite</span>
+      </div>
+      <div class="match-cols">
+        <div class="match-col" id="match-left"></div>
+        <div class="match-col" id="match-right"></div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  `;
+
+  const leftCol = $('#match-left');
+  const rightCol = $('#match-right');
+  const leftBtns = [];
+  const rightBtns = [];
+
+  pairs.forEach((pair, i) => {
+    const b = el('button', 'btn opt-btn', pair[0]);
+    b.onclick = () => {
+      if (b.disabled) return;
+      sfx.tap();
+      leftBtns.forEach(x => x.classList.remove('selected'));
+      b.classList.add('selected');
+      selectedLeft = i;
+    };
+    leftBtns.push(b);
+    leftCol.append(b);
+  });
+
+  shuffle(pairs.map((_, i) => i)).forEach(i => {
+    const b = el('button', 'btn opt-btn', pairs[i][1]);
+    b.onclick = () => {
+      if (b.disabled || selectedLeft === null) return;
+      if (selectedLeft === i) {
+        leftBtns[i].classList.remove('selected');
+        leftBtns[i].classList.add('correct');
+        b.classList.add('correct');
+        leftBtns[i].disabled = true;
+        b.disabled = true;
+        selectedLeft = null;
+        matchedCount++;
+        pts += 10;
+        sfx.ok();
+        $('.step-bar span').textContent = `Association (${matchedCount} / ${pairs.length} paires validées)`;
+        showFeedback(container, true, `<strong>${pairs[i][0]}</strong> ↔ <strong>${pairs[i][1]}</strong>`);
+        if (matchedCount === pairs.length) {
+          appendNextBtn(container, () => onFinish(errors, pts), 'Terminer les associations →');
+        }
+      } else {
+        errors++;
+        b.classList.add('wrong');
+        setTimeout(() => b.classList.remove('wrong'), 450);
+        sfx.err();
+        showFeedback(container, false, 'Cette association ne correspond pas. Vérifiez les repères du cours.');
+      }
+    };
+    rightBtns.push(b);
+    rightCol.append(b);
+  });
+}
+
+// Jeu 5 : Textes à trous
+function runClozeGame(container, onFinish) {
+  let idx = 0, errors = 0, pts = 0;
+
+  function show() {
+    if (idx >= CLOZE_ITEMS.length) return onFinish(errors, pts);
+    const item = CLOZE_ITEMS[idx];
+    const bank = shuffle([...item.ans, ...item.distractors]);
+    const filled = item.ans.map(() => null);
+    let tries = 0;
+
+    container.innerHTML = `
+      <div class="card">
+        <div class="step-bar">
+          <span>Définition ${idx + 1} sur ${CLOZE_ITEMS.length}</span>
+          <span>Cliquez sur un mot pour le placer ou le retirer</span>
+        </div>
+        <h2 id="cloze-sentence" style="line-height:2.2;font-weight:600;"></h2>
+        <div class="word-bank" id="cloze-bank"></div>
+        <button class="btn btn-primary" id="cloze-check">Vérifier la définition</button>
+        <div class="feedback"></div>
+      </div>
+    `;
+
+    const sentenceEl = $('#cloze-sentence');
+    const bankEl = $('#cloze-bank');
+
+    function redraw() {
+      const parts = item.text.split('{}');
+      sentenceEl.innerHTML = parts.map((part, j) => {
+        if (j >= parts.length - 1) return part;
+        const wordIdx = filled[j];
+        const label = wordIdx !== null ? bank[wordIdx] : '........';
+        return `${part}<span class="blank-slot ${wordIdx !== null ? 'filled' : ''}" data-slot="${j}">${label}</span>`;
+      }).join('');
+
+      sentenceEl.querySelectorAll('.blank-slot').forEach(slot => {
+        slot.onclick = () => {
+          const s = Number(slot.dataset.slot);
+          if (filled[s] !== null) {
+            filled[s] = null;
+            sfx.tap();
+            redraw();
+          }
+        };
+      });
+
+      bankEl.innerHTML = '';
+      bank.forEach((word, wIdx) => {
+        const b = el('button', 'btn', word);
+        b.disabled = filled.includes(wIdx);
+        b.onclick = () => {
+          const emptySlot = filled.indexOf(null);
+          if (emptySlot === -1) return;
+          filled[emptySlot] = wIdx;
+          sfx.tap();
+          redraw();
+        };
+        bankEl.append(b);
+      });
+    }
+
+    redraw();
+
+    $('#cloze-check').onclick = () => {
+      if (filled.includes(null)) {
+        return showFeedback(container, false, 'Veuillez compléter tous les emplacements vides avant de valider.');
+      }
+      const wrongSlots = [];
+      filled.forEach((wIdx, slotIdx) => {
+        if (bank[wIdx] !== item.ans[slotIdx]) wrongSlots.push(slotIdx);
+      });
+
+      if (wrongSlots.length === 0) {
+        pts += tries ? 5 : 10;
+        sfx.ok();
+        sentenceEl.querySelectorAll('.blank-slot').forEach(s => s.classList.add('correct'));
+        $('#cloze-check').remove();
+        showFeedback(container, true, 'Définition du cours parfaitement restituée.');
+        idx++;
+        appendNextBtn(container, show, idx >= CLOZE_ITEMS.length ? 'Terminer le module →' : 'Définition suivante →');
+      } else {
+        errors++;
+        tries++;
+        sfx.err();
+        sentenceEl.querySelectorAll('.blank-slot').forEach(s => {
+          if (wrongSlots.includes(Number(s.dataset.slot))) s.classList.add('wrong');
+        });
+        wrongSlots.forEach(s => filled[s] = null);
+        showFeedback(container, false, 'Un ou plusieurs termes sont incorrects et ont été retirés.');
+        setTimeout(redraw, 650);
+      }
+    };
+  }
+  show();
+}
+
+// Nouveau Moteur : Rapport d'Expertise (Textes à trous longs multi-paragraphes)
+function runReportClozeGame(container, onFinish) {
+  let idx = 0, errors = 0, pts = 0;
+
+  function show() {
+    if (idx >= REPORT_EXERCISES.length) return onFinish(errors, pts);
+    const rep = REPORT_EXERCISES[idx];
+    const bank = shuffle([...rep.ans, ...rep.distractors]);
+    const filled = rep.ans.map(() => null);
+    let tries = 0;
+
+    container.innerHTML = `
+      <div class="card">
+        <div class="step-bar">
+          <span>Rapport d'expertise ${idx + 1} sur ${REPORT_EXERCISES.length}</span>
+          <span>Cliquez sur une étiquette puis sur un espace vide (ou cliquez pour placer dans l'ordre)</span>
+        </div>
+        <div class="report-sheet">
+          <div class="report-header">
+            <strong>${rep.ref}</strong>
+            <span>1ère Bac Pro CGEA · Pédologie</span>
+          </div>
+          <h3 style="margin-bottom:10px;color:var(--primary);">${rep.title}</h3>
+          <div id="rep-body"></div>
+        </div>
+        <div style="font-size:0.82rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;margin-bottom:6px;">Banque de termes techniques :</div>
+        <div class="word-bank" id="rep-bank"></div>
+        <button class="btn btn-primary" id="rep-check">Valider le rapport d'expertise</button>
+        <div class="feedback"></div>
+      </div>
+    `;
+
+    const bodyEl = $('#rep-body');
+    const bankEl = $('#rep-bank');
+
+    function redraw() {
+      bodyEl.innerHTML = rep.paragraphs.map(p => {
+        const html = p.replace(/\{(\d+)\}/g, (_, numStr) => {
+          const slotIdx = Number(numStr);
+          const wordIdx = filled[slotIdx];
+          const label = wordIdx !== null ? bank[wordIdx] : `(${slotIdx + 1})`;
+          return `<span class="blank-slot ${wordIdx !== null ? 'filled' : ''}" data-slot="${slotIdx}">${label}</span>`;
+        });
+        return `<p style="margin-bottom:12px;">${html}</p>`;
+      }).join('');
+
+      bodyEl.querySelectorAll('.blank-slot').forEach(slot => {
+        slot.onclick = () => {
+          const s = Number(slot.dataset.slot);
+          if (filled[s] !== null) {
+            filled[s] = null;
+            sfx.tap();
+            redraw();
+          }
+        };
+      });
+
+      bankEl.innerHTML = '';
+      bank.forEach((word, wIdx) => {
+        const b = el('button', 'btn', word);
+        b.disabled = filled.includes(wIdx);
+        b.onclick = () => {
+          const emptySlot = filled.indexOf(null);
+          if (emptySlot === -1) return;
+          filled[emptySlot] = wIdx;
+          sfx.tap();
+          redraw();
+        };
+        bankEl.append(b);
+      });
+    }
+
+    redraw();
+
+    $('#rep-check').onclick = () => {
+      if (filled.includes(null)) {
+        return showFeedback(container, false, 'Complétez tous les emplacements numérotés du rapport avant de valider.');
+      }
+      const wrongSlots = [];
+      filled.forEach((wIdx, slotIdx) => {
+        if (bank[wIdx] !== rep.ans[slotIdx]) wrongSlots.push(slotIdx);
+      });
+
+      if (wrongSlots.length === 0) {
+        pts += tries ? 10 : 20;
+        sfx.ok();
+        bodyEl.querySelectorAll('.blank-slot').forEach(s => s.classList.add('correct'));
+        $('#rep-check').remove();
+        showFeedback(container, true, 'Rapport agronomique complet et conforme aux données du cours.');
+        idx++;
+        appendNextBtn(container, show, idx >= REPORT_EXERCISES.length ? 'Terminer le module →' : 'Rapport suivant →');
+      } else {
+        errors++;
+        tries++;
+        sfx.err();
+        bodyEl.querySelectorAll('.blank-slot').forEach(s => {
+          if (wrongSlots.includes(Number(s.dataset.slot))) s.classList.add('wrong');
+        });
+        wrongSlots.forEach(s => filled[s] = null);
+        showFeedback(container, false, `${wrongSlots.length} terme(s) inexact(s) ont été retirés du rapport. Relisez le contexte agronomique.`);
+        setTimeout(redraw, 650);
+      }
+    };
+  }
+
+  show();
+}
+
+// Nouveau Moteur : Mots Fléchés / Mots Croisés Agronomiques
+function runCrosswordGame(container, onFinish) {
+  const { rows, cols, words } = CROSSWORD_DATA;
+  const gridMap = Array.from({ length: rows }, () => Array(cols).fill(null));
+  const userGrid = Array.from({ length: rows }, () => Array(cols).fill(''));
+  const solvedWords = new Set();
+
+  // Construire la matrice des solutions en vérifiant les bornes de la grille
+  words.forEach((w, wIdx) => {
+    for (let k = 0; k < w.word.length; k++) {
+      const r = w.dir === 'H' ? w.row : w.row + k;
+      const c = w.dir === 'H' ? w.col + k : w.col;
+      if (r >= 0 && r < rows && c >= 0 && c < cols) {
+        if (!gridMap[r][c]) {
+          gridMap[r][c] = { char: w.word[k], nums: [], wordIndices: [] };
+        }
+        if (k === 0) gridMap[r][c].nums.push(w.num);
+        gridMap[r][c].wordIndices.push(wIdx);
+      }
+    }
+  });
+
+  let activeWordIdx = 0;
+  let activeCell = { r: words[0].row, c: words[0].col };
+  let errors = 0;
+  let hintsUsed = 0;
+
+  container.innerHTML = `
+    <div class="card">
+      <div class="step-bar">
+        <span id="cw-progress">0 / ${words.length} mots trouvés</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="icon-btn" id="cw-reveal-letter">Révéler 1 lettre (-3 pts)</button>
+          <button class="icon-btn" id="cw-check-grid">Vérifier la grille</button>
+        </div>
+      </div>
+
+      <div class="cw-layout">
+        <div>
+          <div class="cw-grid-wrap">
+            <div class="cw-grid" id="cw-grid"></div>
+          </div>
+          <div class="v-kb" id="cw-kb"></div>
+        </div>
+        <div>
+          <div class="context-box" id="cw-active-clue" style="margin-bottom:10px;"></div>
+          <div style="font-size:0.8rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;margin-bottom:6px;">Définitions du chapitre 5 :</div>
+          <div class="cw-clues" id="cw-clues"></div>
+        </div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  `;
+
+  const gridEl = $('#cw-grid');
+  const cluesEl = $('#cw-clues');
+  const activeClueEl = $('#cw-active-clue');
+
+  function getWordCells(wIdx) {
+    const w = words[wIdx];
+    const list = [];
+    for (let k = 0; k < w.word.length; k++) {
+      list.push({
+        r: w.dir === 'H' ? w.row : w.row + k,
+        c: w.dir === 'H' ? w.col + k : w.col
+      });
+    }
+    return list;
+  }
+
+  function checkWordsCompletion() {
+    words.forEach((w, wIdx) => {
+      const cells = getWordCells(wIdx);
+      const isComplete = cells.every((pos, k) => userGrid[pos.r][pos.c] === w.word[k]);
+      if (isComplete && !solvedWords.has(wIdx)) {
+        solvedWords.add(wIdx);
+        sfx.ok();
+      }
+    });
+    $('#cw-progress').textContent = `${solvedWords.size} / ${words.length} mots trouvés`;
+
+    if (solvedWords.size === words.length) {
+      const pts = Math.max(20, words.length * 10 - errors * 2 - hintsUsed * 3);
+      showFeedback(container, true, 'Grille complète ! Tous les concepts clés des menaces du sol sont maîtrisés.');
+      appendNextBtn(container, () => onFinish(errors, pts), 'Terminer les mots fléchés →');
+    }
+  }
+
+  function renderAll() {
+    const activeCells = getWordCells(activeWordIdx);
+    activeClueEl.innerHTML = `<strong>Mot sélectionné :</strong> ${words[activeWordIdx].clue}`;
+
+    gridEl.innerHTML = '';
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const cellData = gridMap[r][c];
+        const cellDiv = el('div', 'cw-cell');
+        if (!cellData) {
+          cellDiv.classList.add('cw-block');
+        } else {
+          cellDiv.classList.add('cw-letter');
+          const isInActiveWord = activeCells.some(p => p.r === r && p.c === c);
+          const isSelected = activeCell.r === r && activeCell.c === c;
+          const isSolved = cellData.wordIndices.some(wi => solvedWords.has(wi));
+
+          if (isSolved) cellDiv.classList.add('solved');
+          if (isInActiveWord) cellDiv.classList.add('in-word');
+          if (isSelected) cellDiv.classList.add('active');
+
+          if (cellData.nums.length > 0) {
+            cellDiv.append(el('span', 'cw-num', cellData.nums.join('/')));
+          }
+          cellDiv.append(document.createTextNode(userGrid[r][c]));
+
+          cellDiv.onclick = () => {
+            sfx.tap();
+            if (activeCell.r === r && activeCell.c === c && cellData.wordIndices.length > 1) {
+              const nextPos = (cellData.wordIndices.indexOf(activeWordIdx) + 1) % cellData.wordIndices.length;
+              activeWordIdx = cellData.wordIndices[nextPos];
+            } else if (!cellData.wordIndices.includes(activeWordIdx)) {
+              activeWordIdx = cellData.wordIndices[0];
+            }
+            activeCell = { r, c };
+            renderAll();
+          };
+        }
+        gridEl.append(cellDiv);
+      }
+    }
+
+    cluesEl.innerHTML = '';
+    words.forEach((w, wIdx) => {
+      const item = el('button', `cw-clue-item ${wIdx === activeWordIdx ? 'active' : ''} ${solvedWords.has(wIdx) ? 'done' : ''}`, w.clue);
+      item.onclick = () => {
+        sfx.tap();
+        activeWordIdx = wIdx;
+        activeCell = { r: w.row, c: w.col };
+        renderAll();
+      };
+      cluesEl.append(item);
+    });
+  }
+
+  function inputChar(ch) {
+    if (solvedWords.size === words.length) return;
+    const { r, c } = activeCell;
+    if (!gridMap[r][c]) return;
+    userGrid[r][c] = ch.toUpperCase();
+    sfx.tap();
+
+    // Avancer à la case suivante du mot actif
+    const cells = getWordCells(activeWordIdx);
+    const posIdx = cells.findIndex(p => p.r === r && p.c === c);
+    if (posIdx !== -1 && posIdx < cells.length - 1) {
+      activeCell = cells[posIdx + 1];
+    }
+    checkWordsCompletion();
+    renderAll();
+  }
+
+  function backspaceChar() {
+    if (solvedWords.size === words.length) return;
+    const { r, c } = activeCell;
+    if (!gridMap[r][c]) return;
+    sfx.tap();
+    if (userGrid[r][c] !== '') {
+      userGrid[r][c] = '';
+    } else {
+      const cells = getWordCells(activeWordIdx);
+      const posIdx = cells.findIndex(p => p.r === r && p.c === c);
+      if (posIdx > 0) {
+        activeCell = cells[posIdx - 1];
+        userGrid[activeCell.r][activeCell.c] = '';
+      }
+    }
+    renderAll();
+  }
+
+  // Clavier virtuel tactile AZERTY
+  const kbRows = ['AZERTYUIOP', 'QSDFGHJKLM', 'WXCVBN'];
+  const kbEl = $('#cw-kb');
+  kbRows.forEach((rowStr, rIdx) => {
+    const rowDiv = el('div', 'v-kb-row');
+    rowStr.split('').forEach(letter => {
+      const kBtn = el('button', 'v-key', letter);
+      kBtn.onclick = () => inputChar(letter);
+      rowDiv.append(kBtn);
+    });
+    if (rIdx === 2) {
+      const delBtn = el('button', 'v-key', '⌫ Effacer');
+      delBtn.onclick = backspaceChar;
+      rowDiv.append(delBtn);
+    }
+    kbEl.append(rowDiv);
+  });
+
+  // Support clavier physique
+  const keyHandler = e => {
+    if (!$('#cw-grid')) {
+      window.removeEventListener('keydown', keyHandler);
+      return;
+    }
+    if (/^[a-zA-Z]$/.test(e.key)) {
+      e.preventDefault();
+      inputChar(e.key);
+    } else if (e.key === 'Backspace' || e.key === 'Delete') {
+      e.preventDefault();
+      backspaceChar();
+    }
+  };
+  window.addEventListener('keydown', keyHandler);
+
+  $('#cw-reveal-letter').onclick = () => {
+    const { r, c } = activeCell;
+    if (!gridMap[r][c]) return;
+    hintsUsed++;
+    inputChar(gridMap[r][c].char);
+  };
+
+  $('#cw-check-grid').onclick = () => {
+    let wrongCount = 0;
+    gridEl.querySelectorAll('.cw-letter').forEach((div, idxFlat) => {
+      const r = Math.floor(idxFlat / cols);
+      const c = idxFlat % cols;
+      div.classList.remove('bad-cell');
+      if (userGrid[r][c] && userGrid[r][c] !== gridMap[r][c].char) {
+        div.classList.add('bad-cell');
+        wrongCount++;
+      }
+    });
+    if (wrongCount > 0) {
+      errors++;
+      sfx.err();
+      showFeedback(container, false, `${wrongCount} lettre(s) incorrecte(s) signalée(s) en rouge dans la grille.`);
+    } else {
+      sfx.ok();
+      showFeedback(container, true, 'Aucune erreur sur les lettres déjà placées ! Continuez à compléter les mots.');
+    }
+  };
+
+  renderAll();
+}
+
+// Jeu 7 : Réaction en chaîne
+function runChainGame(container, onFinish) {
+  let idx = 0, errors = 0, pts = 0;
+
+  function show() {
+    if (idx >= CHAIN_ITEMS.length) return onFinish(errors, pts);
+    const item = CHAIN_ITEMS[idx];
+    let stepCursor = 0, hadError = false;
+
+    container.innerHTML = `
+      <div class="card">
+        <div class="step-bar">
+          <span>Séquence ${idx + 1} sur ${CHAIN_ITEMS.length}</span>
+          <span>Reconstituez l'enchaînement chronologique</span>
+        </div>
+        <h2>${item.title}</h2>
+        <div class="chain-list" id="chain-pool"></div>
+        <div style="margin:14px 0 8px;font-size:0.82rem;font-weight:700;color:var(--primary);text-transform:uppercase;">Chronologie validée :</div>
+        <div class="chain-list" id="chain-ordered"></div>
+        <div class="feedback"></div>
+      </div>
+    `;
+
+    const poolEl = $('#chain-pool');
+    const orderedEl = $('#chain-ordered');
+
+    shuffle(item.steps.map((_, k) => k)).forEach(k => {
+      const b = el('button', 'btn opt-btn', item.steps[k]);
+      b.onclick = () => {
+        if (b.disabled) return;
+        if (k === stepCursor) {
+          b.disabled = true;
+          b.classList.add('correct');
+          const row = el('div', 'btn opt-btn correct', `<strong>Étape ${stepCursor + 1} :</strong>&nbsp;${item.steps[k]}`);
+          orderedEl.append(row);
+          stepCursor++;
+          pts += hadError ? 5 : 10;
+          sfx.ok();
+          if (stepCursor === item.steps.length) {
+            showFeedback(container, true, 'Mécanisme pédologique reconstitué dans l’ordre logique.');
+            idx++;
+            appendNextBtn(container, show, idx >= CHAIN_ITEMS.length ? 'Terminer le module →' : 'Séquence suivante →');
+          }
+        } else {
+          errors++;
+          hadError = true;
+          b.classList.add('wrong');
+          setTimeout(() => b.classList.remove('wrong'), 450);
+          sfx.err();
+          showFeedback(container, false, 'Ce n’est pas l’étape immédiate suivante dans le processus.');
+        }
+      };
+      poolEl.append(b);
+    });
+  }
+  show();
+}
+
+/* ============================================================================
+   5. JEU 10 : FICHES MÉMO & SCHÉMAS RÉCAPITULATIFS DU COURS
+============================================================================ */
+function runMemoSheets(container, onFinish) {
+  container.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div>
+          <span class="hero-kicker" style="margin-bottom:4px;">Synthèse de cours · 1ère Bac Pro CGEA</span>
+          <h2 style="margin:0;">Les 8 menaces pesant sur les sols agricoles</h2>
+        </div>
+        <button class="btn btn-primary" id="memo-validate">Marquer comme révisé (+30 pts)</button>
+      </div>
+
+      <div class="memo-grid">
+        <div class="memo-card">
+          <h3><span class="memo-num">1</span>Tassement du sol</h3>
+          <p class="muted">Compression mécanique due aux précipitations, au piétinement (Homme et animaux) et aux charges des engins agricoles. Détruit la macroporosité et crée des ornières.</p>
+        </div>
+        <div class="memo-card">
+          <h3><span class="memo-num">2</span>Érosion (menace principale)</h3>
+          <p class="muted">Dégradation des couches superficielles par ruissellement (ravines en terrain limoneux, Pas-de-Calais) ou par le vent (tempêtes de poussières, USA 1930). En France, 65 % des surfaces perdent 0 à 0,5 t/ha/an (BRGM).</p>
+        </div>
+        <div class="memo-card">
+          <h3><span class="memo-num">3</span>Glissements de terrain</h3>
+          <p class="muted">Déplacement de terrains meubles ou rocheux le long d’une surface de rupture lorsque l’eau crée un passage privilégié (ex. marnes argileuses des vignobles du Jura, 2021).</p>
+        </div>
+        <div class="memo-card">
+          <h3><span class="memo-num">4</span>Artificialisation & ZAN 2050</h3>
+          <p class="muted">Imperméabilisation par extension urbaine et voies de communication : <strong>24 000 ha/an</strong> perdus en France (≈ 5 terrains de foot/h). 8 % de sols artificialisés (SDES). Objectif : Zéro Artificialisation Nette en 2050.</p>
+        </div>
+        <div class="memo-card">
+          <h3><span class="memo-num">5</span>Contamination diffuse & locale</h3>
+          <p class="muted">Diffuse : dépôts atmosphériques (NOx, SO2, COV, PM), pesticides. Locale : activités industrielles et minières (<strong>9 500 sites pollués</strong> recensés en France en 2021 en cours de remédiation).</p>
+        </div>
+        <div class="memo-card">
+          <h3><span class="memo-num">6</span>Baisse de biodiversité</h3>
+          <p class="muted"><strong>1/4 de la biodiversité mondiale</strong> vit dans les sols. L’intensité des usages provoque une <strong>homogénéisation biotique</strong> et le déclin des espèces endémiques.</p>
+        </div>
+        <div class="memo-card">
+          <h3><span class="memo-num">7</span>Baisse des matières organiques (MO)</h3>
+          <p class="muted">L’agriculture intensive sans régénération épuise la MO. Grandes cultures : faible biomasse (&lt; 6 µg ADN/g, 65–80 % bactéries) vs Prairies permanentes (&gt; 14 µg/g, 40–55 % bactéries, 35–50 % champignons).</p>
+        </div>
+        <div class="memo-card">
+          <h3><span class="memo-num">8</span>Salinisation</h3>
+          <p class="muted">Accumulation excessive de sels (chlorure de sodium), ex. submersions marines (Xynthia 2010) ou irrigation mal maîtrisée. Touche <strong>1 milliard d’ha</strong> dans le monde (~7 % des terres émergées).</p>
+        </div>
+      </div>
+    </div>
+  `;
+
+  $('#memo-validate').onclick = () => {
+    sfx.ok();
+    onFinish(0, 30);
+  };
+}
+
+/* ============================================================================
+   6. JEU 11 : MISSION SAUVEGARDE DES SOLS (SIMULATEUR D'EXPLOITATION)
+============================================================================ */
+const SIM_SCENARIOS = [
+  {
+    step: 'Manche 1 / 4 — Gestion du parcellaire limoneux & chantier d’automne',
+    region: 'Secteur : Plaine limoneuse (type Pas-de-Calais)',
+    brief: 'Après un semis de céréale d’hiver, la météo annonce d’importants cumuls pluviométriques. Par ailleurs, la dernière parcelle de betteraves n’est pas encore récoltée alors que le sol est gorgé d’eau.',
+    choices: [
+      {
+        title: 'Option A : Couverture végétale hivernale & attente du ressuyage',
+        desc: 'Implanter un couvert végétal protecteur sur les parcelles exposées au ruissellement et différer la récolte de 5 jours jusqu’au ressuyage du sol.',
+        impacts: { soil: +15, bio: +12, water: +15, eco: -3 },
+        feedback: 'Excellent choix agronomique : vous évitez à la fois la formation d’ornières par tassement et le creusement de ravines d’érosion sous l’horizon de labour.'
+      },
+      {
+        title: 'Option B : Passage immédiat avec bennes lourdes & sol laissé nu',
+        desc: 'Récolter immédiatement malgré la pluie pour tenir le planning et laisser le sol nu après un travail fin.',
+        impacts: { soil: -22, bio: -15, water: -20, eco: +4 },
+        feedback: 'Décision risquée : le passage sur sol humide crée un tassement profond (ornières) et le sol nu limoneux subit une forte érosion hydrique.'
+      },
+      {
+        title: 'Option C : Sur-fertilisation azotée de rattrapage au printemps',
+        desc: 'Maintenir une rotation courte intensive et compenser la perte de fertilité par un apport massif d’engrais minéraux azotés.',
+        impacts: { soil: -10, bio: -12, water: -18, eco: +2 },
+        feedback: 'Attention : les engrais minéraux azotés sont coûteux en énergie et leur excès entraîne un risque élevé de pollution des eaux souterraines.'
+      }
+    ]
+  },
+  {
+    step: 'Manche 2 / 4 — Équilibre Matière Organique & Biomasse Microbienne',
+    region: 'Secteur : Exploitation polyculture-élevage',
+    brief: 'L’analyse ADN RMQS révèle que vos parcelles de grandes cultures ont chuté sous 6 µg d’ADN/g de sol (profil très bactério-dominé à 78 % de bactéries et seulement 12 % de champignons).',
+    choices: [
+      {
+        title: 'Option A : Allonger la rotation & intégrer des prairies temporaires',
+        desc: 'Introduire des prairies temporaires multi-espèces, restituer les résidus de culture et épandre du fumier composté.',
+        impacts: { soil: +18, bio: +20, water: +10, eco: +4 },
+        feedback: 'Parfait : un sol couvert, alimenté en matière organique et peu perturbé relance la biomasse fongique (35–50 % en prairie) et la biodiversité.'
+      },
+      {
+        title: 'Option B : Spécialisation céréalière continue avec exportation des pailles',
+        desc: 'Vendre toutes les pailles et enchaîner les céréales d’hiver avec labour systématique.',
+        impacts: { soil: -18, bio: -18, water: -8, eco: +5 },
+        feedback: 'Un sol nu, exportateur et intensément travaillé entraîne un déclin rapide de la matière organique et une homogénéisation biotique.'
+      },
+      {
+        title: 'Option C : Semis direct sous couvert permanent',
+        desc: 'Supprimer le labour profond et maintenir une couverture permanente du sol entre deux cultures.',
+        impacts: { soil: +14, bio: +16, water: +12, eco: +3 },
+        feedback: 'Très bonne stratégie : la réduction de la perturbation mécanique favorise les lombrics (macrofaune) et les réseaux mycorhiziens.'
+      }
+    ]
+  },
+  {
+    step: 'Manche 3 / 4 — Coteau viticole argileux & Parcelle littorale',
+    region: 'Secteur : Coteaux marneux (type Jura) & Marais littoral',
+    brief: 'Deux parcelles sensibles demandent une intervention : un coteau viticole sur marnes argileuses menacé par les pluies d’orage, et une prairie basse littorale exposée aux submersions marines.',
+    choices: [
+      {
+        title: 'Option A : Enherbement inter-rangs, drainage de coteau & suivi salinité',
+        desc: 'Maîtriser les écoulements d’eau sur les marnes argileuses pour éviter la surface de rupture, et surveiller le chlorure de sodium (NaCl) en zone côtière.',
+        impacts: { soil: +14, bio: +12, water: +16, eco: +5 },
+        feedback: 'Gestion rigoureuse : vous prévenez le glissement de terrain sur marnes argileuses et contrôlez le risque de salinisation post-submersion.'
+      },
+      {
+        title: 'Option B : Désherbage chimique total sur le coteau & irrigation saumâtre',
+        desc: 'Laisser les inter-rangs de vigne nus et irriguer la parcelle côtière avec l’eau d’un canal saumâtre.',
+        impacts: { soil: -20, bio: -20, water: -16, eco: -6 },
+        feedback: 'Erreur critique : l’infiltration non maîtrisée déclenche le glissement sur marnes et l’eau saumâtre aggrave la salinisation (NaCl).'
+      },
+      {
+        title: 'Option C : Enherbement simple sans aménagement hydraulique',
+        desc: 'Enherber le coteau mais sans gérer les eaux de ruissellement ni les fossés littoraux.',
+        impacts: { soil: +5, bio: +6, water: +2, eco: +1 },
+        feedback: 'Mesure partielle : l’enherbement aide en surface, mais en profondeur sur marnes argileuses il faut aussi détourner les passages privilégiés de l’eau.'
+      }
+    ]
+  },
+  {
+    step: 'Manche 4 / 4 — Aménagement du siège d’exploitation & Objectif ZAN 2050',
+    region: 'Secteur : Périphérie communale & bâtiments agricoles',
+    brief: 'Vous devez créer une aire de stationnement et de manœuvre de 2 500 m² près des bâtiments d’accueil de l’exploitation, en cohérence avec l’objectif ZAN 2050.',
+    choices: [
+      {
+        title: 'Option A : Dalles alvéolaires enherbées perméables & haies bocagères',
+        desc: 'Ensemencer les places de stationnement avec un mélange graminées-trèfle sur dalles perméables et planter une haie anti-érosion.',
+        impacts: { soil: +12, bio: +14, water: +18, eco: +2 },
+        feedback: 'Exemplaire : vous évitez l’imperméabilisation des sols, réduisez le ruissellement et respectez l’objectif Zéro Artificialisation Nette (ZAN 2050).'
+      },
+      {
+        title: 'Option B : Enrobé bitumineux intégral sur toute la surface',
+        desc: 'Bitumer l’ensemble des 2 500 m² sans bassin d’infiltration.',
+        impacts: { soil: -16, bio: -14, water: -24, eco: -2 },
+        feedback: 'Artificialisation totale : le sol perd toutes ses fonctions biologiques et l’eau ruisselle massivement vers l’aval.'
+      },
+      {
+        title: 'Option C : Empierrement compacté non végétalisé',
+        desc: 'Poser un concassé calcaire compacté sur géotextile.',
+        impacts: { soil: -4, bio: -6, water: +2, eco: +3 },
+        feedback: 'Solution intermédiaire : moins imperméable que l’enrobé, mais nettement moins favorable à la biodiversité et au climat que le stationnement enherbé.'
+      }
+    ]
+  }
+];
+
+function runTerritorySimulator(container, onFinish) {
+  let turn = 0;
+  let errors = 0;
+  let pts = 0;
+  let stats = { soil: 52, bio: 48, water: 50, eco: 55 };
+
+  const clamp = v => Math.max(0, Math.min(100, v));
+
+  function renderGauges() {
+    const items = [
+      { label: 'Matière Organique & Sol', val: stats.soil, color: '#2b7a4f' },
+      { label: 'Biodiversité & Biomasse', val: stats.bio, color: '#c97a16' },
+      { label: 'Perméabilité & Eau', val: stats.water, color: '#1d6fa5' },
+      { label: 'Viabilité Économique', val: stats.eco, color: '#6b46c1' }
+    ];
+    return `
+      <div class="sim-hud">
+        ${items.map(it => `
+          <div class="gauge-card">
+            <div class="gauge-top">
+              <span>${it.label}</span>
+              <span>${it.val} %</span>
+            </div>
+            <div class="gauge-bar">
+              <div class="gauge-fill" style="width:${it.val}%;background:${it.val < 35 ? '#b83227' : it.color};"></div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function showTurn() {
+    if (turn >= SIM_SCENARIOS.length) {
+      const avg = Math.round((stats.soil + stats.bio + stats.water + stats.eco) / 4);
+      if (avg >= 72) pts += 30;
+      else if (avg >= 58) pts += 15;
+      return onFinish(errors, pts);
+    }
+
+    const sc = SIM_SCENARIOS[turn];
+    let locked = false;
+
+    container.innerHTML = `
+      <div class="card">
+        ${renderGauges()}
+        <div class="step-bar">
+          <span style="color:var(--primary);font-weight:700;">${sc.step}</span>
+          <span>${sc.region}</span>
+        </div>
+        <div class="context-box">${sc.brief}</div>
+        <h3>Arbitrage technique du chef d'exploitation :</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;" id="sim-choices"></div>
+        <div class="feedback"></div>
+      </div>
+    `;
+
+    const grid = $('#sim-choices');
+    sc.choices.forEach(ch => {
+      const btn = el('button', 'sim-decision-card');
+      const formatImp = (k, lbl) => {
+        const v = ch.impacts[k];
+        if (!v) return '';
+        return `<span class="imp-tag ${v > 0 ? 'imp-pos' : 'imp-neg'}">${lbl} ${v > 0 ? '+' + v : v}</span>`;
+      };
+      btn.innerHTML = `
+        <strong style="font-size:0.98rem;color:var(--ink);">${ch.title}</strong>
+        <span class="muted" style="font-size:0.86rem;">${ch.desc}</span>
+        <div class="impact-badges">
+          ${formatImp('soil', 'Sol/MO')}
+          ${formatImp('bio', 'Biodiv.')}
+          ${formatImp('water', 'Eau')}
+          ${formatImp('eco', 'Éco.')}
+        </div>
+      `;
+      btn.onclick = () => {
+        if (locked) return;
+        locked = true;
+        grid.querySelectorAll('button').forEach(b => b.disabled = true);
+        btn.style.borderColor = 'var(--primary)';
+        btn.style.background = 'var(--primary-soft)';
+
+        stats.soil = clamp(stats.soil + ch.impacts.soil);
+        stats.bio = clamp(stats.bio + ch.impacts.bio);
+        stats.water = clamp(stats.water + ch.impacts.water);
+        stats.eco = clamp(stats.eco + ch.impacts.eco);
+
+        const net = ch.impacts.soil + ch.impacts.bio + ch.impacts.water;
+        if (net >= 25) {
+          pts += 25;
+          sfx.ok();
+          showFeedback(container, true, ch.feedback);
+        } else if (net >= 0) {
+          pts += 12;
+          errors++;
+          sfx.tap();
+          showFeedback(container, true, ch.feedback);
+        } else {
+          errors += 2;
+          sfx.err();
+          showFeedback(container, false, ch.feedback);
+        }
+
+        // Mettre à jour visuellement les jauges immédiatement
+        container.querySelector('.sim-hud').outerHTML = renderGauges();
+        turn++;
+        appendNextBtn(container, showTurn, turn >= SIM_SCENARIOS.length ? 'Voir le bilan de l’exploitation →' : 'Manche suivante →');
+      };
+      grid.append(btn);
+    });
+  }
+
+  showTurn();
+}
+
+/* ============================================================================
+   7. CATALOGUE DES 11 MODULES & NAVIGATION
+============================================================================ */
+const SVG_ICONS = {
+  map: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>',
+  bug: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M19 10h2M3 10h2M19 14h2M3 14h2M19 18h2M3 18h2M9 6V3M15 6V3"/></svg>',
+  dna: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="M2 9c6.667 6 13.333 0 20 6"/></svg>',
+  grid: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>',
+  report: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h3M15 13h1M8 17h8"/></svg>',
+  link: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+  book: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  chart: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+  chain: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+  hash: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>',
+  tractor: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="17" r="4"/><circle cx="18" cy="18" r="3"/><path d="M3 17V9h7l3 5h5v4"/><path d="M6 9V5h4v4"/></svg>',
+  file: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+  shield: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
+};
+
+const MODULES = [
+  {
+    id: 'diag',
+    title: 'L’Enquêteur de Parcelle',
+    tag: 'Diagnostic Paysager HD',
+    icon: SVG_ICONS.map,
+    featured: true,
+    desc: 'Inspectez un territoire agricole en vue paysagère et identifiez les 7 dégradations et aménagements du cours.',
+    summary: 'Ornières = tassement ; ravine limoneuse = érosion ; marnes + pluie = glissement ; parking enherbé = ZAN 2050 ; NaCl = salinisation.',
+    run: runParcelDiagnostic
+  },
+  {
+    id: 'pnc',
+    title: 'Sous la Loupe du Lombric',
+    tag: 'Point & Click · Profil de Sol',
+    icon: SVG_ICONS.bug,
+    featured: true,
+    desc: 'Cliquez directement sur les 6 zones vivantes d’une coupe de sol pour découvrir lombrics, mycélium, mésofaune et microfaune.',
+    summary: 'Chaque compartiment du sol (racines, mycélium, mésofaune, microfaune, lombrics, eau) assure une fonction vitale pour la fertilité.',
+    run: runPointAndClickGame
+  },
+  {
+    id: 'crossword',
+    title: 'Mots Fléchés des Sols',
+    tag: 'Grille Vocabulaire CGEA',
+    icon: SVG_ICONS.grid,
+    featured: true,
+    desc: 'Résolvez la grille de mots fléchés sur le lexique agronomique du chapitre 5 (Tassement, Érosion, Marnes, Xynthia, ZAN...).',
+    summary: 'Maîtrise orthographique et conceptuelle des mots-clés : TASSEMENT, EROSION, MARNES, XYNTHIA, HUMUS, LOMBRIC, LIMON, ZAN, ADN.',
+    run: runCrosswordGame
+  },
+  {
+    id: 'report',
+    title: 'Le Rapport d’Expertise',
+    tag: 'Texte à Trous Agronomique',
+    icon: SVG_ICONS.report,
+    featured: true,
+    desc: 'Complétez 3 comptes-rendus complets d’ingénierie agronomique (Pas-de-Calais, bilan ADN RMQS, foncier ZAN & littoral).',
+    summary: 'Savoir rédiger et argumenter un diagnostic pédologique précis en mobilisant les exemples et chiffres du cours.',
+    run: runReportClozeGame
+  },
+  {
+    id: 'bio',
+    title: 'Anatomie de la Biodiversité',
+    tag: 'Échelle du Vivant',
+    icon: SVG_ICONS.bug,
+    desc: 'Classez les organismes du sol selon leur taille (< 0,2 mm à 80 mm) et identifiez leur fonction agronomique.',
+    summary: '1/4 de la biodiversité mondiale vit dans le sol : micro-organismes, microfaune (< 0,2 mm), mésofaune (0,2–4 mm) et macrofaune (4–80 mm).',
+    run: (c, d) => runQuizEngine(c, shuffle(BIO_ORGANISMS).map(o => ({
+      ctx: `Organisme étudié : <strong>${o.name}</strong> (Taille repère : ${o.size})`,
+      q: `Dans quel compartiment biologique du sol classe-t-on les ${o.name.toLowerCase()} ?`,
+      opts: BIO_CATEGORIES,
+      a: o.cat,
+      e: o.desc
+    })), d, true)
+  },
+  {
+    id: 'dna',
+    title: 'Labo ADN & Biomasse Microbienne',
+    tag: 'Analyse RMQS / Gis Sol',
+    icon: SVG_ICONS.dna,
+    desc: 'Interprétez les spectres ADN bactéries/champignons et convertissez les µg d’ADN en milliards de cellules.',
+    summary: 'Grandes cultures : < 6 µg/g et 65–80 % bactéries. Prairies permanentes : > 14 µg/g et équilibre bactéries (40–55 %) / champignons (35–50 %).',
+    run: runDNALab
+  },
+  {
+    id: 'match',
+    title: 'Les 8 Menaces & Leurs Marqueurs',
+    tag: 'Association',
+    icon: SVG_ICONS.link,
+    desc: 'Reliez chaque exemple terrain (Jura, Xynthia, Dust Bowl, ZAN 2050) à la menace pédologique correspondante.',
+    summary: 'ZAN 2050 = artificialisation ; 1 milliard d’ha = salinisation ; homogénéisation biotique = baisse de biodiversité.',
+    run: (c, d) => runMatchGame(c, MATCH_PAIRS, d)
+  },
+  {
+    id: 'cloze',
+    title: 'Le Carnet de Terrain',
+    tag: 'Définitions Flash',
+    icon: SVG_ICONS.book,
+    desc: 'Complétez les 5 définitions fondamentales du référentiel de 1ère CGEA à l’aide de la banque de mots.',
+    summary: 'Maîtrise du vocabulaire exact : compression, couches superficielles, imperméabilisation, homogénéisation biotique, chlorure de sodium.',
+    run: runClozeGame
+  },
+  {
+    id: 'radar',
+    title: 'Radar Anti-Idées Reçues',
+    tag: 'Données BRGM & SDES',
+    icon: SVG_ICONS.chart,
+    desc: 'Vrai ou Faux ? Analysez les graphiques nationaux sur l’érosion hydrique et l’occupation des sols.',
+    summary: '65 % des surfaces en France perdent 0 à 0,5 t/ha/an (BRGM). Les sols artificialisés couvrent 8 % du territoire (SDES).',
+    run: (c, d) => runQuizEngine(c, shuffle(TF_ITEMS).map(x => ({
+      q: x.q,
+      opts: ['Vrai — Conforme aux données scientifiques', 'Faux — Idée reçue / inexact'],
+      a: x.a,
+      chart: x.chart,
+      e: x.e
+    })), d, true)
+  },
+  {
+    id: 'chain',
+    title: 'Réaction en Chaîne',
+    tag: 'Causes → Conséquences',
+    icon: SVG_ICONS.chain,
+    desc: 'Reconstituez chronologiquement les mécanismes de dégradation physique, chimique et biologique des sols.',
+    summary: 'Comprendre l’enchaînement des processus permet d’agir en prévention plutôt qu’en réparation coûteuse.',
+    run: runChainGame
+  },
+  {
+    id: 'numbers',
+    title: 'Chiffres Clés & Ordres de Grandeur',
+    tag: 'Repères Nationaux',
+    icon: SVG_ICONS.hash,
+    desc: 'Testez votre mémorisation des données chiffrées essentielles pour l’évaluation de 1ère CGEA.',
+    summary: '8 menaces ; 24 000 ha/an artificialisés (≈ 5 terrains de foot/h) ; 9 500 sites pollués ; 10⁸–10⁹ bactéries/g ; 1 milliard d’ha salinisés.',
+    run: (c, d) => runQuizEngine(c, shuffle(NUMBERS_ITEMS), d, false)
+  },
+  {
+    id: 'cases',
+    title: 'Décisions Techniques sur l’Exploitation',
+    tag: 'Études de Cas CGEA',
+    icon: SVG_ICONS.tractor,
+    desc: 'Arbitrez 4 situations agronomiques concrètes (ressuyage, rotation, couverture, submersion marine).',
+    summary: 'Privilégier le ressuyage, la couverture permanente, l’allongement des rotations et le drainage des sels.',
+    run: (c, d) => runQuizEngine(c, FIELD_CASES, d, false)
+  },
+  {
+    id: 'memo',
+    title: 'Fiches Mémo du Chapitre 5',
+    tag: 'Synthèse de Révision',
+    icon: SVG_ICONS.file,
+    desc: 'Consultez la synthèse structurée des 8 menaces du sol et des chiffres clés avant de lancer le simulateur final.',
+    summary: 'Vue d’ensemble complète du chapitre 5 : Les menaces du sol.',
+    run: runMemoSheets
+  },
+  {
+    id: 'sim',
+    title: 'Mission Sauvegarde des Sols',
+    tag: 'Simulateur Final d’Exploitation',
+    icon: SVG_ICONS.shield,
+    featured: true,
+    desc: 'Pilotez un domaine agricole sur 4 manches stratégiques en équilibrant Matière Organique, Biodiversité, Eau et Économie.',
+    summary: 'Synthèse globale : chaque pratique culturale impacte simultanément la physique, la chimie, la biologie du sol et la viabilité de l’exploitation.',
+    run: runTerritorySimulator
+  }
+];
+
+let currentModuleIdx = null;
+let timerInterval = null;
+let startTime = 0;
+
+const THEMES = [
+  { id: 'slate', label: 'Ardoise & Sève' },
+  { id: 'biodiversity', label: 'Biodiversité' },
+  { id: 'dark', label: 'Sombre' }
+];
+
+function buildWormCompanionHTML() {
+  const quote = WORM_LINES[state.wormLineIdx % WORM_LINES.length];
+  return `
+    <div class="worm-companion" id="worm-box">
+      <div class="worm-avatar" id="worm-avatar" title="Clique sur Léo pour changer de message">
+        <svg viewBox="0 0 80 80" class="worm-svg" aria-hidden="true">
+          <!-- Corps segmenté du lombric -->
+          <path d="M14 58 C14 40, 26 40, 28 28 C30 16, 48 14, 52 26 C55 36, 46 44, 56 52 C64 58, 70 50, 68 42"
+                fill="none" stroke="#c96a5b" stroke-width="11" stroke-linecap="round"/>
+          <!-- Clitellum (anneau clair) -->
+          <path d="M35 20 C40 16, 47 18, 50 24" fill="none" stroke="#f2b8a0" stroke-width="12" stroke-linecap="round"/>
+          <!-- Yeux et sourire -->
+          <circle cx="27" cy="23" r="2.2" fill="#16221b"/>
+          <circle cx="34" cy="21" r="2.2" fill="#16221b"/>
+          <path d="M28 27 Q32 30 35 27" fill="none" stroke="#16221b" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Petite pousse verte -->
+          <path d="M68 42 L68 31 M68 35 Q62 30 60 35 M68 34 Q74 29 76 34"
+                fill="none" stroke="#28a762" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="worm-speech">
+        <div class="worm-name">Léo le Lombric · Gardien des Sols</div>
+        <p class="worm-quote" id="worm-quote">${quote}</p>
+        <div class="worm-actions">
+          <button class="icon-btn" id="btn-worm-next">Nouveau message de Léo</button>
+          <span class="muted" style="font-size:0.82rem;">Objectif : réviser le cours pour préserver la vie du sol.</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function cycleTheme() {
+  const idx = THEMES.findIndex(t => t.id === state.theme);
+  state.theme = THEMES[(idx + 1) % THEMES.length].id;
+  applyTheme();
+  saveState();
+  sfx.tap();
+  renderTopbar();
+}
+
+function toggleSound() {
+  state.sound = !state.sound;
+  saveState();
+  if (state.sound) sfx.tap();
+  renderTopbar();
+}
+
+function renderTopbar() {
+  const done = completedCount();
+  const pct = Math.round((done / MODULES.length) * 100);
+  const currentThemeObj = THEMES.find(t => t.id === state.theme) || THEMES[0];
+  const titleHTML = currentModuleIdx === null
+    ? `<div class="brand"><span>Les menaces du sol</span><span class="brand-badge">1ère Bac Pro CGEA</span></div>`
+    : `<button class="icon-btn" id="nav-home">← Tableau de bord</button><strong>${currentModuleIdx + 1}. ${MODULES[currentModuleIdx].title}</strong>`;
+
+  $('#topbar').innerHTML = `
+    ${titleHTML}
+    <div class="spacer"></div>
+    ${currentModuleIdx !== null ? `<span class="stat-pill" id="timer-pill">00:00</span>` : ''}
+    <div class="progress-wrap" title="Progression globale">
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <span style="font-size:0.82rem;font-weight:700;">${done}/${MODULES.length}</span>
+    </div>
+    <span class="stat-pill">${totalScore()} pts</span>
+    <button class="icon-btn" id="btn-theme" title="Changer le thème visuel">Thème : ${currentThemeObj.label}</button>
+    <button class="icon-btn" id="btn-sound" title="Activer/couper le son">${state.sound ? 'Audio ON' : 'Audio OFF'}</button>
+  `;
+
+  if ($('#nav-home')) $('#nav-home').onclick = () => { sfx.tap(); renderHome(); };
+  $('#btn-theme').onclick = cycleTheme;
+  $('#btn-sound').onclick = toggleSound;
+}
+
+function updateTimer() {
+  const pill = $('#timer-pill');
+  if (!pill) return;
+  const sec = Math.floor((Date.now() - startTime) / 1000);
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  pill.textContent = `${m}:${s}`;
+}
+
+function renderHome() {
+  clearInterval(timerInterval);
+  currentModuleIdx = null;
+  renderTopbar();
+
+  const done = completedCount();
+  const nextIdx = MODULES.findIndex(m => !(state.done[m.id] && state.done[m.id].stars > 0));
+  const totalStars = Object.values(state.done).reduce((acc, x) => acc + (x.stars || 0), 0);
+
+  $('#app').innerHTML = `
+    ${buildWormCompanionHTML()}
+
+    <section class="card hero">
+      <div>
+        <div class="hero-kicker">Module Professionnel · Agronomie & Pédologie</div>
+        <h1>Les menaces du sol : Diagnostic & Gestion Durable</h1>
+        <p class="muted">Parcours interactif de révision basé sur le cours de 1ère Bac Pro CGEA. Maîtrisez les 8 dégradations des sols agricoles, l’analyse de biomasse microbienne et les leviers agro-environnementaux.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="btn-start-next">
+            ${done === 0 ? 'Démarrer le parcours →' : (nextIdx === -1 ? 'Rejouer le simulateur final →' : `Continuer : ${MODULES[nextIdx].title} →`)}
+          </button>
+          <button class="btn" id="btn-open-memo">Consulter les fiches mémo</button>
+          <button class="btn btn-outline-danger" id="btn-reset">Réinitialiser</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="kpi-box">
+          <div class="kpi-val">${done} / ${MODULES.length}</div>
+          <div class="kpi-lbl">Modules validés</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">${totalScore()}</div>
+          <div class="kpi-lbl">Points cumulés (Record : ${state.best})</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">${totalStars} / ${MODULES.length * 3} ★</div>
+          <div class="kpi-lbl">Étoiles de maîtrise</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val" style="font-size:1.1rem;padding-top:4px;">${done === MODULES.length ? 'Certifié Expert CGEA' : 'En formation'}</div>
+          <div class="kpi-lbl">Statut du parcours</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>Ateliers d’entraînement & Simulateurs (${MODULES.length} modules)</h2>
+      <span class="muted">Progression sauvegardée automatiquement sur cet appareil</span>
+    </div>
+    <div class="modules-grid" id="mod-grid"></div>
+  `;
+
+  $('#btn-start-next').onclick = () => {
+    sfx.tap();
+    startModule(nextIdx === -1 ? MODULES.length - 1 : nextIdx);
+  };
+  $('#btn-worm-next').onclick = () => {
+    state.wormLineIdx = (state.wormLineIdx + 1) % WORM_LINES.length;
+    saveState();
+    sfx.tap();
+    $('#worm-quote').textContent = WORM_LINES[state.wormLineIdx];
+  };
+  $('#worm-avatar').onclick = () => $('#btn-worm-next').click();
+  $('#btn-open-memo').onclick = () => {
+    sfx.tap();
+    startModule(MODULES.findIndex(m => m.id === 'memo'));
+  };
+  const resetBtn = $('#btn-reset');
+  resetBtn.onclick = () => {
+    if (resetBtn.dataset.confirm) {
+      state.done = {};
+      saveState();
+      sfx.tap();
+      renderHome();
+    } else {
+      resetBtn.dataset.confirm = '1';
+      resetBtn.textContent = 'Confirmer l’effacement ?';
+    }
+  };
+
+  const grid = $('#mod-grid');
+  MODULES.forEach((m, idx) => {
+    const prog = state.done[m.id];
+    const card = el('button', `mod-card ${m.featured ? 'featured' : ''}`);
+    card.innerHTML = `
+      <div>
+        <div class="mod-top">
+          <div class="mod-icon">${m.icon}</div>
+          <span class="mod-tag">${m.tag}</span>
+        </div>
+        <div class="mod-title">${idx + 1}. ${m.title}</div>
+        <div class="mod-desc">${m.desc}</div>
+      </div>
+      <div class="mod-foot">
+        <span class="muted">${prog ? `${prog.pts} pts` : 'À réaliser'}</span>
+        <span class="stars">${prog && prog.stars ? renderStars(prog.stars) : '☆☆☆'}</span>
+      </div>
+    `;
+    card.onclick = () => { sfx.tap(); startModule(idx); };
+    grid.append(card);
+  });
+}
+
+function startModule(idx) {
+  currentModuleIdx = idx;
+  startTime = Date.now();
+  clearInterval(timerInterval);
+  timerInterval = setInterval(updateTimer, 1000);
+  renderTopbar();
+  updateTimer();
+
+  const mod = MODULES[idx];
+  const app = $('#app');
+  app.innerHTML = `
+    <div class="card" style="display:flex;align-items:center;gap:14px;padding:16px 20px;">
+      <div class="mod-icon">${mod.icon}</div>
+      <div>
+        <span class="mod-tag">${mod.tag}</span>
+        <h1 style="font-size:1.3rem;margin:2px 0;">${mod.title}</h1>
+        <p class="muted" style="margin:0;">${mod.desc}</p>
+      </div>
+    </div>
+    <div id="module-stage"></div>
+  `;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  mod.run($('#module-stage'), (errors, pts) => finishModule(idx, errors, pts));
+}
+
+function finishModule(idx, errors, pts) {
+  clearInterval(timerInterval);
+  const mod = MODULES[idx];
+  const stars = errors <= 1 ? 3 : (errors <= 3 ? 2 : 1);
+  const prev = state.done[mod.id] || { stars: 0, pts: 0 };
+  state.done[mod.id] = {
+    stars: Math.max(prev.stars, stars),
+    pts: Math.max(prev.pts, pts)
+  };
+  state.best = Math.max(state.best, totalScore());
+  saveState();
+  renderTopbar();
+  sfx.win();
+
+  const allCompleted = completedCount() === MODULES.length;
+  const stage = $('#module-stage');
+  stage.innerHTML = `
+    <div class="card" style="text-align:center;padding:28px 20px;">
+      <div class="stars" style="font-size:2.4rem;margin-bottom:6px;">${renderStars(stars)}</div>
+      <h1>${stars === 3 ? 'Maîtrise technique confirmée' : (stars === 2 ? 'Bon résultat agronomique' : 'Module validé — Consolidation conseillée')}</h1>
+      <p class="muted">Score obtenu : <strong>+${pts} points</strong> · ${errors} erreur${errors > 1 ? 's' : ''} relevée${errors > 1 ? 's' : ''}</p>
+      <div class="context-box" style="text-align:left;max-width:720px;margin:16px auto;">
+        <strong>Synthèse à retenir pour l’évaluation :</strong><br>${mod.summary}
+      </div>
+      ${allCompleted ? `
+        <div style="background:var(--primary-soft);border:1.5px solid var(--primary);border-radius:14px;padding:14px;max-width:720px;margin:16px auto;">
+          <strong style="color:var(--primary);font-size:1.05rem;">Parcours intégral validé — Niveau Expert des Sols (1ère Bac Pro CGEA)</strong><br>
+          <span class="muted">Score total : ${totalScore()} pts · Record personnel : ${state.best} pts</span>
+        </div>
+      ` : ''}
+      <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:18px;">
+        <button class="btn" id="btn-replay">Rejouer ce module</button>
+        ${idx < MODULES.length - 1 ? `<button class="btn btn-primary" id="btn-next-mod">Module suivant : ${MODULES[idx + 1].title} →</button>` : ''}
+        <button class="btn" id="btn-back-home">Retour au tableau de bord</button>
+      </div>
+    </div>
+  `;
+
+  $('#btn-replay').onclick = () => { sfx.tap(); startModule(idx); };
+  if ($('#btn-next-mod')) $('#btn-next-mod').onclick = () => { sfx.tap(); startModule(idx + 1); };
+  $('#btn-back-home').onclick = () => { sfx.tap(); renderHome(); };
+}
+
+// Initialisation
+renderHome();
+</script>
+</body>
+</html>
