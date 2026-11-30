@@ -1155,12 +1155,28 @@
   /* ================= INTRODUCTION DE LULU ================= */
   #lulu-intro {
     position: fixed; inset: 0; z-index: 200;
-    display: flex; align-items: center; justify-content: center;
-    padding: 24px; overflow: hidden;
+    display: flex; align-items: center; justify-content: flex-start;
+    padding: 24px; overflow-x: hidden; overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
     background: radial-gradient(circle at 50% 35%, #f5ffe9 0%, #d7edcf 52%, #a9d2a7 100%);
     color: #183522;
   }
-  .intro-inner { width: min(760px, 100%); text-align: center; }
+  /* Les marges automatiques centrent l'intro si elle tient à l'écran,
+     mais retombent à zéro si elle est plus haute : le haut reste accessible au scroll. */
+  .intro-inner { width: min(760px, 100%); margin-block: auto; text-align: center; }
+  @media (max-width: 600px) {
+    #lulu-intro {
+      padding: max(12px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
+    }
+    .intro-worm {
+      width: clamp(120px, 30vw, 190px);
+      height: clamp(120px, 30vw, 190px);
+    }
+    .intro-title { font-size: clamp(1.55rem, 7vw, 2.4rem); }
+    .intro-bubble { padding: 18px; margin-bottom: 16px; }
+    .intro-go { min-height: 48px; max-width: 100%; }
+  }
   .intro-kicker { font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: #287348; }
   .intro-title { font-size: clamp(2rem, 6vw, 3.5rem); margin: 8px 0 0; color: #174b2d; }
   .intro-worm {
