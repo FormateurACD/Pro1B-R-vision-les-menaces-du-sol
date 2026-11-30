@@ -3550,6 +3550,7 @@ function finishModule(idx, errors, pts) {
   clearInterval(timerInterval);
   const mod = MODULES[idx];
   const stars = errors <= 1 ? 3 : (errors <= 3 ? 2 : 1);
+  const badgesBefore = unlockedBadges();
   const prev = state.done[mod.id] || { stars: 0, pts: 0 };
   state.done[mod.id] = {
     stars: Math.max(prev.stars, stars),
@@ -3561,7 +3562,9 @@ function finishModule(idx, errors, pts) {
   saveState();
   renderTopbar();
   sfx.win();
-  const newBadges = unlockedBadges();
+  const newBadges = unlockedBadges().filter(b => !badgesBefore.some(old => old.id === b.id));
+  const wormAvatar = $('#worm-avatar');
+  if (wormAvatar) wormAvatar.dataset.mood = state.wormMood;
 
   const allCompleted = completedCount() === MODULES.length;
   const stage = $('#module-stage');
@@ -3569,7 +3572,7 @@ function finishModule(idx, errors, pts) {
     <div class="card" style="text-align:center;padding:28px 20px;">
       <div class="stars" style="font-size:2.4rem;margin-bottom:6px;">${renderStars(stars)}</div>
       <div class="lulu-reaction">${errors === 0 ? "😎 Lulu est impressionné : zéro faute, quel talent !" : (errors > 3 ? "💚 Pas de panique ! On apprend aussi en se trompant. Courage !" : "😊 Bravo ! Lulu remue ses anneaux de joie !")}</div>
-      ${newBadges.length ? `<div class="new-badges"><strong>Badges débloqués :</strong> ${newBadges.map(b => `${b.icon} ${b.title}`).join(" · ")}</div>` : ""}
+      ${newBadges.length ? `<div class="new-badges"><strong>Nouveau badge :</strong> ${newBadges.map(b => `${b.icon} ${b.title}`).join(" · ")}</div>` : ""}
       <h1>${stars === 3 ? 'Maîtrise technique confirmée' : (stars === 2 ? 'Bon résultat agronomique' : 'Module validé — Consolidation conseillée')}</h1>
       <p class="muted">Score obtenu : <strong>+${pts} points</strong> · ${errors} erreur${errors > 1 ? 's' : ''} relevée${errors > 1 ? 's' : ''}</p>
       <div class="context-box" style="text-align:left;max-width:720px;margin:16px auto;">
