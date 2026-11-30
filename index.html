@@ -346,7 +346,7 @@
     margin-top: 4px;
   }
 
-  /* ================= COMPAGNON LÉO LE LOMBRIC ================= */
+  /* ================= COMPAGNON LULU LE LOMBRIC ================= */
   .worm-companion {
     display: flex;
     align-items: center;
@@ -1247,7 +1247,7 @@ const POINT_CLICK_SPOTS = [
 ];
 
 const WORM_LINES = [
-  'Salut ! Je suis Léo le Lombric. Sous tes pieds, des milliards d’organismes font vivre le sol : révise bien ce chapitre pour nous préserver !',
+  'Salut ! Je suis Lulu le Lombric. Sous tes pieds, des milliards d’organismes font vivre le sol : révise bien ce chapitre pour nous préserver !',
   'Un sol couvert, peu travaillé et riche en matière organique, c’est le paradis pour moi et mes cousins. À toi de jouer sur les ateliers !',
   'Attention aux engins lourds sur sol détrempé, aux ravines d’érosion et au bétonnage : chaque bonne réponse aide à protéger nos sols agricoles.'
 ];
@@ -3282,27 +3282,14 @@ function buildWormCompanionHTML() {
   const quote = WORM_LINES[state.wormLineIdx % WORM_LINES.length];
   return `
     <div class="worm-companion" id="worm-box">
-      <div class="worm-avatar" id="worm-avatar" title="Clique sur Léo pour changer de message">
-        <svg viewBox="0 0 80 80" class="worm-svg" aria-hidden="true">
-          <!-- Corps segmenté du lombric -->
-          <path d="M14 58 C14 40, 26 40, 28 28 C30 16, 48 14, 52 26 C55 36, 46 44, 56 52 C64 58, 70 50, 68 42"
-                fill="none" stroke="#c96a5b" stroke-width="11" stroke-linecap="round"/>
-          <!-- Clitellum (anneau clair) -->
-          <path d="M35 20 C40 16, 47 18, 50 24" fill="none" stroke="#f2b8a0" stroke-width="12" stroke-linecap="round"/>
-          <!-- Yeux et sourire -->
-          <circle cx="27" cy="23" r="2.2" fill="#16221b"/>
-          <circle cx="34" cy="21" r="2.2" fill="#16221b"/>
-          <path d="M28 27 Q32 30 35 27" fill="none" stroke="#16221b" stroke-width="1.8" stroke-linecap="round"/>
-          <!-- Petite pousse verte -->
-          <path d="M68 42 L68 31 M68 35 Q62 30 60 35 M68 34 Q74 29 76 34"
-                fill="none" stroke="#28a762" stroke-width="2.4" stroke-linecap="round"/>
-        </svg>
+      <div class="worm-avatar" id="worm-avatar" title="Clique sur Lulu pour changer de message">
+        <img class="worm-svg" src="https://thumbs.dreamstime.com/b/pink-happy-worm-vector-flat-style-earthworm-cartoon-character-isolated-illustration-white-background-236424510.jpg?w=576" alt="Lulu le lombric, ver de terre rose souriant" loading="lazy">
       </div>
       <div class="worm-speech">
-        <div class="worm-name">Léo le Lombric · Gardien des Sols</div>
+        <div class="worm-name">Lulu le Lombric · Gardien des Sols</div>
         <p class="worm-quote" id="worm-quote">${quote}</p>
         <div class="worm-actions">
-          <button class="icon-btn" id="btn-worm-next">Nouveau message de Léo</button>
+          <button class="icon-btn" id="btn-worm-next">Nouveau message de Lulu</button>
           <span class="muted" style="font-size:0.82rem;">Objectif : réviser le cours pour préserver la vie du sol.</span>
         </div>
       </div>
