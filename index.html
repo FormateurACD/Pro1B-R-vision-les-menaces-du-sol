@@ -1044,6 +1044,7 @@
     margin-right: 6px;
   }
 
+.garden-card{overflow:hidden}.garden-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}.garden-count{min-width:70px;text-align:center;font-size:1.35rem;font-weight:900;color:var(--primary);background:var(--primary-soft);border-radius:14px;padding:8px}.garden-count small{display:block;font-size:.7rem;color:var(--ink-muted)}.garden-scene{min-height:145px;margin:14px 0;overflow:hidden;border-radius:14px;background:linear-gradient(#c9e8f4 0 58%,#83bd68 58% 69%,#805333 69%);display:flex;flex-direction:column;justify-content:space-between;padding:12px 18px 0}.garden-sky{text-align:right;font-size:1.35rem}.garden-plants{text-align:center;min-height:56px;font-size:2.1rem;letter-spacing:5px}.garden-soil{background:linear-gradient(90deg,#70452d,#8c5c38);color:#fff1d6;margin:0 -18px;padding:9px 16px;text-align:center}.garden-soil span{font-size:.78rem}.garden-progress{height:9px;background:var(--bg-subtle);border-radius:20px;overflow:hidden}.garden-progress span{display:block;height:100%;background:linear-gradient(90deg,#62a84e,#1b6b43);border-radius:20px}.badge-shelf{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:13px;font-size:.86rem}.earned-badge,.new-badges{background:var(--amber-soft);border:1px solid var(--amber);border-radius:999px;padding:5px 10px;font-weight:700}.lulu-reaction{margin:8px auto 12px;color:var(--primary);font-weight:800}.new-badges{display:inline-block;margin:4px auto 12px;border-radius:12px}.worm-avatar[data-mood="proud"]{filter:drop-shadow(0 0 8px #e6b83f);transform:scale(1.06)}.worm-avatar[data-mood="surprised"]{transform:rotate(-8deg) scale(1.1)}.worm-avatar[data-mood="encouraging"]{filter:saturate(.75)}.diploma{max-width:680px;margin:18px auto;padding:24px;border:7px double #b58a36;border-radius:18px;background:linear-gradient(135deg,#fffdf0,#f5edcf);color:#3e3219;box-shadow:0 8px 24px #0002}.diploma-seal{font-size:2.4rem}.diploma-kicker{text-transform:uppercase;letter-spacing:.16em;font-weight:900;color:#80601f;font-size:.78rem}.diploma h2{font-family:Georgia,serif;font-size:2rem;color:#574018;margin:8px 0}.diploma p{color:#574018}.diploma-score{font-size:1.25rem;font-weight:900;margin:12px}@media print{body *{visibility:hidden!important}#lulu-diploma,#lulu-diploma *{visibility:visible!important}#lulu-diploma{position:absolute;inset:0;max-width:none;margin:0;box-shadow:none}#btn-print-diploma{display:none!important}}
   /* ================= RESPONSIVE ================= */
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; }
@@ -1409,6 +1410,8 @@ const state = {
   best: 0,
   sound: true,
   wormLineIdx: 0,
+  wormMood: 'happy',
+  surpriseIdx: 0,
   theme: (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'slate'
 };
 
@@ -3343,18 +3346,23 @@ const THEMES = [
   { id: 'dark', label: 'Sombre' }
 ];
 
+const LULU_SURPRISES=['Un gramme de sol peut abriter des milliards de bactéries.','Les lombrics creusent des galeries qui facilitent l’infiltration de l’eau.','Un sol couvert résiste mieux à l’érosion.','La matière organique nourrit les organismes du sol.','Le tassement réduit les espaces entre les particules.'];
+const LULU_BADGES=[{id:'first',icon:'🌱',title:'Premier pas'},{id:'three',icon:'🪴',title:'Explorateur du sol'},{id:'half',icon:'🪱',title:'Ami des lombrics'},{id:'stars',icon:'⭐',title:'Œil d’expert'},{id:'all',icon:'🏆',title:'Gardien des sols'}];
+function unlockedBadges(){const n=completedCount(),st=Object.values(state.done).reduce((a,x)=>a+(x.stars||0),0);return LULU_BADGES.filter(b=>(b.id==='first'&&n>=1)||(b.id==='three'&&n>=3)||(b.id==='half'&&n>=Math.ceil(MODULES.length/2))||(b.id==='stars'&&st>=15)||(b.id==='all'&&n===MODULES.length));}
+function renderGardenHTML(){const n=completedCount(),k=n===0?0:n<3?1:n<6?2:n<10?3:n<MODULES.length?4:5;const names=['La terre se réveille','Les premières pousses','La vie s’installe','Un sol plein de vie','Un écosystème équilibré','Le jardin de Lulu est magnifique !'];const badges=unlockedBadges();const plant=k>=1?'🌱':'',flower=k>=2?'🌼 🌿':'',bug=k>=3?'🦋 🐞':'',tree=k>=4?'🌳':'',gold=k>=5?'🌻 🐝':'';return '<section class="card garden-card"><div class="garden-heading"><div><div class="hero-kicker">Le jardin de Lulu</div><h2>'+names[k]+'</h2><p class="muted">Chaque atelier validé fait grandir ce petit écosystème.</p></div><div class="garden-count">'+n+'/'+MODULES.length+'<small>ateliers</small></div></div><div class="garden-scene"><div class="garden-sky">☀️ '+bug+' '+gold+'</div><div class="garden-plants">'+tree+' '+plant+' '+flower+' '+gold+'</div><div class="garden-soil">🪱 🪱 <span>sol vivant · racines · galeries</span></div></div><div class="garden-progress"><span style="width:'+Math.round(n/MODULES.length*100)+'%"></span></div><div class="badge-shelf"><strong>Mes badges</strong>'+(badges.length?badges.map(b=>'<span class="earned-badge">'+b.icon+' '+b.title+'</span>').join(''):'<span class="muted">Tes premiers badges t’attendent…</span>')+'</div></section>';}
+function attachWormCompanionEvents(){const next=$('#btn-worm-next');if(next)next.onclick=()=>{state.wormLineIdx=(state.wormLineIdx+1)%WORM_LINES.length;state.wormMood='happy';saveState();sfx.tap();const q=$('#worm-quote');if(q)q.textContent=WORM_LINES[state.wormLineIdx];const a=$('#worm-avatar');if(a)a.dataset.mood='happy';};const surprise=$('#btn-worm-surprise');if(surprise)surprise.onclick=()=>{const q=$('#worm-quote');if(q)q.textContent='✨ Surprise de Lulu : '+LULU_SURPRISES[state.surpriseIdx++%LULU_SURPRISES.length];const a=$('#worm-avatar');if(a)a.dataset.mood='surprised';sfx.ok();};const avatar=$('#worm-avatar');if(avatar)avatar.onclick=()=>{if(next)next.click();};}
 function buildWormCompanionHTML() {
   const quote = WORM_LINES[state.wormLineIdx % WORM_LINES.length];
   return `
     <div class="worm-companion" id="worm-box">
-      <div class="worm-avatar" id="worm-avatar" title="Clique sur Lulu pour changer de message">
+      <div class="worm-avatar" id="worm-avatar" data-mood="happy" title="Clique sur Lulu pour changer de message">
         <img class="worm-svg" src="https://thumbs.dreamstime.com/b/pink-happy-worm-vector-flat-style-earthworm-cartoon-character-isolated-illustration-white-background-236424510.jpg?w=576" alt="Lulu le lombric, ver de terre rose souriant" loading="lazy">
       </div>
       <div class="worm-speech">
         <div class="worm-name">Lulu le Lombric · Gardien des Sols</div>
         <p class="worm-quote" id="worm-quote">${quote}</p>
         <div class="worm-actions">
-          <button class="icon-btn" id="btn-worm-next">Nouveau message de Lulu</button>
+          <button class="icon-btn" id="btn-worm-next">💬 Nouveau message</button><button class="icon-btn" id="btn-worm-surprise">🎁 Surprise de Lulu</button>
           <span class="muted" style="font-size:0.82rem;">Objectif : réviser le cours pour préserver la vie du sol.</span>
         </div>
       </div>
@@ -3424,6 +3432,7 @@ function renderHome() {
 
   $('#app').innerHTML = `
     ${buildWormCompanionHTML()}
+    ${renderGardenHTML()}
 
     <section class="card hero">
       <div>
@@ -3469,13 +3478,7 @@ function renderHome() {
     sfx.tap();
     startModule(nextIdx === -1 ? MODULES.length - 1 : nextIdx);
   };
-  $('#btn-worm-next').onclick = () => {
-    state.wormLineIdx = (state.wormLineIdx + 1) % WORM_LINES.length;
-    saveState();
-    sfx.tap();
-    $('#worm-quote').textContent = WORM_LINES[state.wormLineIdx];
-  };
-  $('#worm-avatar').onclick = () => $('#btn-worm-next').click();
+  attachWormCompanionEvents();
   $('#btn-open-memo').onclick = () => {
     sfx.tap();
     startModule(MODULES.findIndex(m => m.id === 'memo'));
@@ -3527,6 +3530,7 @@ function startModule(idx) {
   const mod = MODULES[idx];
   const app = $('#app');
   app.innerHTML = `
+    ${buildWormCompanionHTML()}
     <div class="card" style="display:flex;align-items:center;gap:14px;padding:16px 20px;">
       <div class="mod-icon">${mod.icon}</div>
       <div>
@@ -3537,6 +3541,7 @@ function startModule(idx) {
     </div>
     <div id="module-stage"></div>
   `;
+  attachWormCompanionEvents();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   mod.run($('#module-stage'), (errors, pts) => finishModule(idx, errors, pts));
 }
