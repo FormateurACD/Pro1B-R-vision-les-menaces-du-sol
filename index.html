@@ -1322,6 +1322,105 @@
   }
   :root[data-theme="dark"] .diploma { color: #3e3219; }
 
+
+  /* Palette sombre stricte : aucune surface claire en thème sombre. */
+  :root[data-theme="dark"] {
+    --bg: #292929;
+    --bg-elevated: #202020;
+    --bg-subtle: #383838;
+    --ink: #eeeeee;
+    --ink-muted: #bdbdbd;
+    --primary: #39e875;
+    --primary-light: #65f391;
+    --primary-soft: rgba(57, 232, 117, .14);
+    --border: #484848;
+  }
+  :root[data-theme="dark"] #topbar,
+  :root[data-theme="dark"] .card,
+  :root[data-theme="dark"] .worm-companion,
+  :root[data-theme="dark"] .kpi-box,
+  :root[data-theme="dark"] .hero,
+  :root[data-theme="dark"] .hero-kicker,
+  :root[data-theme="dark"] .diag-panel,
+  :root[data-theme="dark"] .mission-target,
+  :root[data-theme="dark"] .zone-chip,
+  :root[data-theme="dark"] .context-box,
+  :root[data-theme="dark"] .feedback,
+  :root[data-theme="dark"] .pnc-hud-bar,
+  :root[data-theme="dark"] .garden-card,
+  :root[data-theme="dark"] .garden-count,
+  :root[data-theme="dark"] .badge-shelf,
+  :root[data-theme="dark"] .mod-card,
+  :root[data-theme="dark"] .mod-card.featured,
+  :root[data-theme="dark"] .mod-icon,
+  :root[data-theme="dark"] .mod-icon-art,
+  :root[data-theme="dark"] .icon-btn,
+  :root[data-theme="dark"] .btn:not(.btn-primary):not(.btn-amber),
+  :root[data-theme="dark"] .stat-pill {
+    background: #202020 !important;
+    background-image: none !important;
+    color: var(--ink);
+    border-color: #484848 !important;
+  }
+  :root[data-theme="dark"] .mod-card:hover,
+  :root[data-theme="dark"] .icon-btn:hover,
+  :root[data-theme="dark"] .btn:hover:not(:disabled) {
+    background: #303030 !important;
+    border-color: #39e875 !important;
+  }
+  :root[data-theme="dark"] .mod-title,
+  :root[data-theme="dark"] .mod-desc,
+  :root[data-theme="dark"] .mod-tag,
+  :root[data-theme="dark"] .worm-quote,
+  :root[data-theme="dark"] .garden-card,
+  :root[data-theme="dark"] .section-head,
+  :root[data-theme="dark"] label {
+    color: var(--ink) !important;
+  }
+  :root[data-theme="dark"] .mod-tag,
+  :root[data-theme="dark"] .earned-badge,
+  :root[data-theme="dark"] .new-badges {
+    background: #303030 !important;
+    color: #d7d7d7 !important;
+    border-color: #505050 !important;
+  }
+  :root[data-theme="dark"] #lulu-intro {
+    background: radial-gradient(circle at 50% 35%, #383838 0%, #292929 55%, #1d1d1d 100%) !important;
+    color: #eeeeee !important;
+  }
+  :root[data-theme="dark"] .intro-bubble,
+  :root[data-theme="dark"] .intro-kicker {
+    background: #202020 !important;
+    color: #eeeeee !important;
+    border-color: #484848 !important;
+  }
+  :root[data-theme="dark"] .intro-title { color: #eeeeee !important; }
+  :root[data-theme="dark"] .intro-go {
+    background: #174d2b !important;
+    color: #ffffff !important;
+    border-color: #39e875 !important;
+  }
+  :root[data-theme="dark"] .diploma {
+    background: #202020 !important;
+    color: #eeeeee !important;
+    border-color: #484848 !important;
+  }
+  :root[data-theme="dark"] .diploma h2,
+  :root[data-theme="dark"] .diploma p,
+  :root[data-theme="dark"] .diploma-kicker { color: #eeeeee !important; }
+  :root[data-theme="dark"] .pnc-stage-wrap {
+    filter: brightness(.58) saturate(.78);
+    border-color: #484848;
+  }
+  :root[data-theme="dark"] .worm-avatar { background: #303030 !important; }
+  :root[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+  :root[data-theme="dark"] textarea,
+  :root[data-theme="dark"] select {
+    background: #202020 !important;
+    color: #eeeeee !important;
+    border-color: #484848 !important;
+  }
+
 </style>
 </head>
 <body>
