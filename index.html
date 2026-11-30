@@ -421,10 +421,11 @@
   /* ================= POINT & CLICK : PROFIL DU SOL & BIODIVERSITÉ ================= */
   .pnc-stage-wrap {
     position: relative;
-    border-radius: 14px;
+    border-radius: 20px;
     overflow: hidden;
-    border: 2px solid var(--border);
-    background: #1b1512;
+    border: 3px solid #9aab78;
+    background: #dce8cf;
+    box-shadow: 0 12px 28px rgba(58, 76, 43, .18), inset 0 0 0 1px rgba(255,255,255,.55);
   }
   .pnc-svg {
     width: 100%;
@@ -436,19 +437,18 @@
     cursor: pointer;
     pointer-events: all;
     touch-action: manipulation;
-    transition: filter 0.2s;
-  }
-  /* Ne pas appliquer transform au groupe SVG : cela écrase son translate()
-     et déplace le repère au lieu de l'agrandir sur place. */
-  .pnc-spot:hover,
-  .pnc-spot:focus-visible {
-    filter: drop-shadow(0 0 8px rgba(255, 224, 130, 0.95));
     outline: none;
   }
-  .pnc-spot.spotted circle.pnc-marker {
-    fill: #28a762 !important;
-    stroke: #ffffff !important;
+  .pnc-spot .pnc-halo { transition: fill-opacity .2s, stroke-width .2s; }
+  .pnc-spot:hover .pnc-halo,
+  .pnc-spot:focus-visible .pnc-halo {
+    fill-opacity: .38;
+    stroke: #fff;
+    stroke-width: 3;
+    filter: drop-shadow(0 0 5px #fff2a8);
   }
+  .pnc-spot.spotted .pnc-halo { fill: #7fc98b; fill-opacity: .28; stroke: #f4fff0; stroke-width: 2.5; }
+  .pnc-spot.spotted circle.pnc-marker { fill: #42a86a !important; stroke: #ffffff !important; }
   .pnc-hud-bar {
     display: flex;
     flex-wrap: wrap;
@@ -2146,70 +2146,105 @@ function runParcelDiagnostic(container, onFinish) {
 ============================================================================ */
 function buildSoilProfileSVG() {
   return `
-  <svg viewBox="0 0 800 430" class="pnc-svg" role="img" aria-label="Coupe interactive du profil de sol et de sa biodiversité">
+  <svg viewBox="0 0 800 430" class="pnc-svg" role="img" aria-label="Illustration détaillée d'une coupe de sol vivant : végétation, racines, lombric, champignons, microfaune et eau">
     <defs>
-      <linearGradient id="pncSky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#87ceeb"/>
-        <stop offset="100%" stop-color="#e0f2fe"/>
-      </linearGradient>
-      <linearGradient id="pncTopSoil" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#5c3a21"/>
-        <stop offset="100%" stop-color="#452915"/>
-      </linearGradient>
-      <linearGradient id="pncSubSoil" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#7c5332"/>
-        <stop offset="100%" stop-color="#5e3d24"/>
-      </linearGradient>
-      <linearGradient id="pncAquifer" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#1d6fa8"/>
-        <stop offset="100%" stop-color="#134e78"/>
-      </linearGradient>
+      <linearGradient id="pncSky" x2="0" y2="1"><stop stop-color="#b9dfdc"/><stop offset="1" stop-color="#edf0cf"/></linearGradient>
+      <linearGradient id="pncTopSoil" x2="0" y2="1"><stop stop-color="#76502e"/><stop offset="1" stop-color="#50351f"/></linearGradient>
+      <linearGradient id="pncSubSoil" x2="0" y2="1"><stop stop-color="#91633d"/><stop offset="1" stop-color="#67452d"/></linearGradient>
+      <linearGradient id="pncAquifer" x2="0" y2="1"><stop stop-color="#65b4bd"/><stop offset="1" stop-color="#287d91"/></linearGradient>
+      <linearGradient id="pncLeaf" x2="0" y2="1"><stop stop-color="#8fbd58"/><stop offset="1" stop-color="#326b3d"/></linearGradient>
+      <linearGradient id="pncWorm" x2="0" y2="1"><stop stop-color="#f6b18c"/><stop offset="1" stop-color="#c96e55"/></linearGradient>
+      <pattern id="pncSoilGrain" width="54" height="42" patternUnits="userSpaceOnUse">
+        <circle cx="7" cy="8" r="2" fill="#d9b27c" opacity=".34"/><circle cx="31" cy="18" r="1.6" fill="#2f2118" opacity=".28"/>
+        <ellipse cx="45" cy="34" rx="3" ry="1.5" fill="#e2c18d" opacity=".25"/><circle cx="17" cy="34" r="1.2" fill="#241b14" opacity=".3"/>
+      </pattern>
+      <pattern id="pncDeepGrain" width="68" height="52" patternUnits="userSpaceOnUse">
+        <circle cx="12" cy="13" r="2" fill="#e3c29a" opacity=".22"/><circle cx="45" cy="35" r="2.5" fill="#392719" opacity=".2"/>
+      </pattern>
+      <filter id="pncGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
 
-    <!-- Ciel et couvert végétal de surface -->
-    <rect width="800" height="92" fill="url(#pncSky)"/>
-    <path d="M0 78 Q80 48 160 76 T320 72 T480 75 T640 68 T800 76 L800 95 L0 95 Z" fill="#2e7d32"/>
-    <rect x="0" y="88" width="800" height="10" fill="#3b5e2b"/>
+    <!-- Ciel, prairie et petite végétation -->
+    <rect width="800" height="100" fill="url(#pncSky)"/>
+    <circle cx="690" cy="28" r="18" fill="#f4d98a" opacity=".75"/>
+    <path d="M0 79 Q105 58 205 78 T410 72 T610 76 T800 67 L800 112 L0 112Z" fill="#9dbb72"/>
+    <path d="M0 88 Q100 73 200 88 T400 83 T600 86 T800 78" fill="none" stroke="#527b43" stroke-width="4"/>
+    ${Array.from({length:34},(_,i)=>{const x=i*25+8,y=82+(i%4)*3;return `<path d="M${x} ${y} q-7 -13 -3 -20 q8 8 3 20 M${x} ${y} q8 -15 12 -16 q-1 12 -12 16" fill="#4d8745" opacity=".8"/>`;}).join('')}
 
-    <!-- Horizon humifère / superficiel -->
-    <rect x="0" y="98" width="800" height="122" fill="url(#pncTopSoil)"/>
-    <!-- Horizon profond -->
-    <rect x="0" y="220" width="800" height="125" fill="url(#pncSubSoil)"/>
-    <!-- Nappe / profondeur -->
-    <rect x="0" y="345" width="800" height="85" fill="url(#pncAquifer)"/>
-    <path d="M0 362 Q100 354 200 362 T400 362 T600 362 T800 362" stroke="#90cdf4" stroke-width="2" fill="none" opacity="0.6"/>
-
-    <!-- Étiquettes d'horizons -->
-    <text x="16" y="116" fill="#f8fafc" font-size="11" font-weight="700" opacity="0.8">HORIZON DE SURFACE (LITIÈRE & MO)</text>
-    <text x="16" y="238" fill="#f8fafc" font-size="11" font-weight="700" opacity="0.8">HORIZON PROFOND & GALERIES</text>
-    <text x="16" y="362" fill="#e0f2fe" font-size="11" font-weight="700" opacity="0.85">INFILTRATION & EAU SOUTERRAINE</text>
-
-    <!-- Galerie du lombric -->
-    <path d="M155 98 C135 150, 185 190, 155 245 C135 285, 165 315, 155 342" stroke="#2c190c" stroke-width="11" fill="none" stroke-linecap="round"/>
-
-    <!-- Réseau mycélien -->
-    <g stroke="#f8fafc" stroke-width="1.6" fill="none" opacity="0.75">
-      <path d="M275 145 Q310 165 345 150 M310 165 Q300 190 335 200 M310 165 L285 195"/>
+    <!-- Coupe de terre en horizons irréguliers -->
+    <path d="M0 96 Q100 91 200 99 T400 96 T600 98 T800 90 L800 220 Q700 214 600 222 T400 218 T200 224 T0 218Z" fill="url(#pncTopSoil)"/>
+    <path d="M0 218 Q110 224 220 219 T440 222 T660 218 T800 220 L800 350 Q690 344 580 352 T360 347 T150 353 L0 348Z" fill="url(#pncSubSoil)"/>
+    <path d="M0 96 Q100 91 200 99 T400 96 T600 98 T800 90" fill="none" stroke="#3e6e3b" stroke-width="8"/>
+    <rect x="0" y="96" width="800" height="254" fill="url(#pncSoilGrain)"/>
+    <rect x="0" y="220" width="800" height="130" fill="url(#pncDeepGrain)"/>
+    <path d="M0 350 Q130 342 260 352 T520 349 T800 345 L800 430 L0 430Z" fill="url(#pncAquifer)"/>
+    <path d="M0 365 Q100 354 200 365 T400 363 T600 365 T800 356 M0 390 Q100 379 200 390 T400 388 T600 390 T800 381" stroke="#bce8dc" stroke-width="2" fill="none" opacity=".55"/>
+    <g fill="#f5e6c6" font-size="10" font-weight="800" letter-spacing="1.1" opacity=".8">
+      <text x="18" y="116">LITIÈRE &amp; HUMUS</text><text x="18" y="240">HORIZON MINÉRAL &amp; GALERIES</text>
+      <text x="18" y="382" fill="#e8fff4">EAU INFILTRÉE</text>
     </g>
 
-    <!-- Système racinaire -->
-    <g stroke="#d9b382" stroke-width="3" fill="none" stroke-linecap="round">
-      <path d="M245 96 C240 160, 220 220, 245 315"/>
-      <path d="M242 175 C210 210, 195 250, 210 295" stroke-width="2"/>
-      <path d="M244 205 C270 240, 285 275, 275 318" stroke-width="2"/>
+    <!-- Plante principale et réseau de racines -->
+    <g stroke-linecap="round" fill="none">
+      <path d="M245 100 C245 72 242 45 248 20" stroke="#527b38" stroke-width="5"/>
+      <path d="M246 58 C220 43 207 30 205 18 C229 18 246 34 246 58Z" fill="url(#pncLeaf)" stroke="#527b38" stroke-width="2"/>
+      <path d="M248 44 C265 24 283 21 297 25 C286 45 268 53 248 44Z" fill="url(#pncLeaf)" stroke="#527b38" stroke-width="2"/>
+      <path d="M244 77 C222 65 211 65 197 70 C210 88 228 91 244 77Z" fill="#6d9d4c" stroke="#527b38" stroke-width="2"/>
+      <path d="M245 98 C235 145 225 191 245 240 C253 267 247 293 244 332 M242 155 C207 189 195 224 203 265 M245 188 C278 217 292 259 277 303 M239 232 C221 254 218 283 224 315 M250 255 C270 276 267 305 260 328" stroke="#d6b17b" stroke-width="4"/>
+      <path d="M242 168 Q220 185 214 204 M245 207 Q260 220 268 242 M230 270 Q210 290 207 311" stroke="#e8c995" stroke-width="2"/>
+    </g>
+    <g fill="#e5c28d" opacity=".8"><circle cx="233" cy="133" r="3"/><circle cx="258" cy="177" r="2.5"/><circle cx="223" cy="236" r="2"/></g>
+
+    <!-- Galeries et lombric détaillé -->
+    <path d="M142 99 C126 145 174 179 149 224 C132 263 170 297 151 348" stroke="#332116" stroke-width="23" fill="none" stroke-linecap="round"/>
+    <path d="M142 99 C126 145 174 179 149 224 C132 263 170 297 151 348" stroke="#b98a5a" stroke-width="15" fill="none" stroke-linecap="round"/>
+    <path d="M142 99 C126 145 174 179 149 224 C132 263 170 297 151 348" stroke="#e7bc8b" stroke-width="2" fill="none" stroke-dasharray="3 9" opacity=".8"/>
+    <g transform="translate(152 238) rotate(-17)">
+      <path d="M-65 0 C-47 -23 -25 -24 -8 -9 C12 9 30 17 51 3 C62 -4 68 -13 75 -10" fill="none" stroke="#8f4e3f" stroke-width="19" stroke-linecap="round"/>
+      <path d="M-65 -3 C-47 -26 -25 -27 -8 -12 C12 6 30 14 51 0 C62 -7 68 -16 75 -13" fill="none" stroke="url(#pncWorm)" stroke-width="14" stroke-linecap="round"/>
+      <g stroke="#b96654" stroke-width="1.5" opacity=".65"><path d="M-48 -15l-4 17 M-33 -20l-4 18 M-17 -17l-3 17 M0 -7l-4 17 M17 3l-4 15 M34 6l-3 13 M51 -1l-1 12"/></g>
+      <path d="M-56 -12 Q-49 -22 -39 -23" stroke="#ffe0bd" stroke-width="2" fill="none"/>
     </g>
 
-    <!-- Points d'intérêt cliquables -->
-    ${POINT_CLICK_SPOTS.map((sp, i) => `
-      <g class="pnc-spot" data-spot="${sp.id}" transform="translate(${sp.cx}, ${sp.cy})">
-        <circle r="22" fill="rgba(255, 214, 102, 0.25)"/>
-        <circle class="pnc-marker" r="14" fill="#f59e0b" stroke="#16221b" stroke-width="2.5"/>
-        <text x="0" y="5" text-anchor="middle" fill="#16221b" font-size="12" font-weight="800">${i + 1}</text>
-      </g>
-    `).join('')}
+    <!-- Réseau de mycélium : filaments ramifiés -->
+    <g fill="none" stroke="#f4e8c9" stroke-linecap="round" opacity=".92">
+      <path d="M292 150 Q321 165 343 151 T382 163 M321 165 Q300 183 309 202 M321 165 Q350 183 354 208 M343 151 Q350 132 370 126 M309 202 Q292 214 286 230" stroke-width="2.5"/>
+      <path d="M292 150l-12 -9 M309 202l-13 8 M354 208l13 8 M370 126l10 -8 M382 163l13 -8 M343 151l-2 -15" stroke-width="1.4"/>
+    </g>
+    <g fill="#f4e8c9"><circle cx="292" cy="150" r="3"/><circle cx="343" cy="151" r="3"/><circle cx="382" cy="163" r="2.5"/><circle cx="309" cy="202" r="2.5"/></g>
+
+    <!-- Petits organismes de surface : collemboles et acariens -->
+    <g transform="translate(463 125)" stroke="#31251c" stroke-width="2" stroke-linecap="round">
+      <ellipse cx="0" cy="0" rx="10" ry="6" fill="#d9c46c"/><circle cx="9" cy="-2" r="4" fill="#e6d58a"/>
+      <path d="M-5 4l-9 9 M0 5l-2 12 M5 4l8 9 M-3 -5l-8 -7 M6 -5l9 -7" fill="none"/>
+      <path d="M-8 1q-12 -9 -15 -3" fill="none"/>
+    </g>
+    <g fill="#d8b879"><circle cx="425" cy="145" r="3"/><circle cx="492" cy="151" r="2.5"/><circle cx="440" cy="177" r="2"/></g>
+
+    <!-- Nématodes et pores du sol -->
+    <g fill="none" stroke="#f2d5a5" stroke-width="3" stroke-linecap="round">
+      <path d="M580 246 q12 -18 23 0 t22 0 t23 0" /><path d="M615 272 q10 -13 20 0 t20 0"/>
+      <path d="M655 226 q8 -12 16 0 t16 0" stroke-width="2"/>
+    </g>
+    <g fill="#2c2118" opacity=".4"><ellipse cx="578" cy="260" rx="10" ry="5"/><ellipse cx="692" cy="255" rx="13" ry="7"/><circle cx="730" cy="290" r="5"/></g>
+
+    <!-- Agrégats, cailloux et débris organiques -->
+    <g fill="#c69a66" opacity=".8"><ellipse cx="350" cy="260" rx="12" ry="7"/><ellipse cx="390" cy="302" rx="9" ry="5"/><ellipse cx="500" cy="294" rx="14" ry="8"/><ellipse cx="700" cy="190" rx="10" ry="6"/></g>
+    <g fill="#3b2b1d" opacity=".65"><circle cx="330" cy="286" r="4"/><circle cx="430" cy="240" r="5"/><circle cx="550" cy="315" r="4"/><circle cx="740" cy="175" r="3"/></g>
+    <g stroke="#d7bd8e" stroke-width="2" fill="none" opacity=".65"><path d="M370 275q12 -10 24 0 M470 205q12 -8 22 1 M680 310q12 -10 22 -2"/></g>
+
+    <!-- Eau qui percole le long des pores et des racines -->
+    <g fill="#a8e6e2" opacity=".9"><path d="M285 112q-5 8 0 12q5 -4 0 -12Z"/><path d="M265 197q-5 8 0 12q5 -4 0 -12Z"/><path d="M520 302q-5 8 0 12q5 -4 0 -12Z"/><path d="M548 337q-5 8 0 12q5 -4 0 -12Z"/></g>
+    <g stroke="#8fd6d2" stroke-width="2" fill="none" opacity=".8"><path d="M285 125q-8 12 -4 25 M520 314q-8 12 -4 20 M548 349q-8 9 -5 16"/></g>
+
+    <!-- Points d'observation discrets : toucher les halos, sans numéros -->
+    ${POINT_CLICK_SPOTS.map(sp => `
+      <g class="pnc-spot" data-spot="${sp.id}" transform="translate(${sp.cx}, ${sp.cy})" tabindex="0" role="button">
+        <circle class="pnc-halo" r="20" fill="#f4e7a4" fill-opacity=".08" stroke="#fff4c4" stroke-width="1.8" stroke-dasharray="3 4"/>
+        <circle class="pnc-marker" r="5.5" fill="#fff4c4" stroke="#456b43" stroke-width="2"/>
+      </g>`).join('')}
   </svg>`;
 }
-
 function runPointAndClickGame(container, onFinish) {
   const foundSet = new Set();
   let inspectCount = 0;
