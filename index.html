@@ -900,8 +900,10 @@
     gap: 18px;
     align-items: start;
   }
+  .cw-layout > div { min-width: 0; }
   .cw-grid-wrap {
-    overflow-x: auto;
+    min-width: 0;
+    overflow: hidden;
     padding: 8px;
     background: var(--bg);
     border: 1px solid var(--border);
@@ -911,8 +913,10 @@
   }
   .cw-grid {
     display: grid;
-    grid-template-columns: repeat(17, minmax(24px, 36px));
-    gap: 3px;
+    width: 100%;
+    max-width: 660px;
+    grid-template-columns: repeat(17, minmax(0, 1fr));
+    gap: clamp(1px, 0.25vw, 3px);
     user-select: none;
   }
   .cw-cell {
@@ -1148,8 +1152,9 @@
     .match-cols { grid-template-columns: 1fr; }
     .options-grid { grid-template-columns: 1fr; }
     h1 { font-size: 1.3rem; }
-    .cw-grid { grid-template-columns: repeat(11, minmax(25px, 31px)); gap: 2px; }
-    .cw-cell { font-size: 0.85rem; }
+    .cw-grid { width: 100%; grid-template-columns: repeat(17, minmax(0, 1fr)); gap: 2px; }
+    .cw-cell { font-size: clamp(0.55rem, 2.4vw, 0.85rem); }
+    .cw-num { font-size: 0.48rem; }
   }
 
   /* ================= INTRODUCTION DE LULU ================= */
