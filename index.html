@@ -911,7 +911,7 @@
   }
   .cw-grid {
     display: grid;
-    grid-template-columns: repeat(11, minmax(30px, 38px));
+    grid-template-columns: repeat(17, minmax(24px, 36px));
     gap: 3px;
     user-select: none;
   }
@@ -1714,47 +1714,20 @@ const REPORT_EXERCISES = [
   }
 ];
 
-// Nouveau Jeu : Mots Fléchés / Mots Croisés (Grille 11 x 11)
+// Mots fléchés : coordonnées vérifiées, toutes les intersections partagent la même lettre.
 const CROSSWORD_DATA = {
-  rows: 11,
-  cols: 11,
+  rows: 15,
+  cols: 17,
   words: [
-    {
-      num: 1, dir: 'H', row: 1, col: 1, word: 'TASSEMENT',
-      clue: '1 Horizontal — Compression du sol par les pluies, le piétinement et les engins agricoles.'
-    },
-    {
-      num: 2, dir: 'V', row: 1, col: 4, word: 'EROSION',
-      clue: '2 Vertical — Menace principale qui dégrade les couches superficielles du sol.'
-    },
-    {
-      num: 3, dir: 'H', row: 3, col: 3, word: 'MARNES',
-      clue: '3 Horizontal — Roches argileuses du Jura sujettes aux glissements de terrain.'
-    },
-    {
-      num: 4, dir: 'V', row: 0, col: 8, word: 'XYNTHIA',
-      clue: '4 Vertical — Tempête de 2010 ayant provoqué la salinisation des terres côtières.'
-    },
-    {
-      num: 5, dir: 'H', row: 5, col: 1, word: 'HUMUS',
-      clue: '5 Horizontal — Fraction stable issue de la décomposition de la matière organique.'
-    },
-    {
-      num: 6, dir: 'V', row: 3, col: 6, word: 'LOMBRIC',
-      clue: '6 Vertical — Ver de terre appartenant à la macrofaune (4 à 80 mm).'
-    },
-    {
-      num: 7, dir: 'H', row: 7, col: 2, word: 'LIMON',
-      clue: '7 Horizontal — Texture de sol très sensible au creusement de ravines (Pas-de-Calais).'
-    },
-    {
-      num: 8, dir: 'H', row: 9, col: 5, word: 'ZAN',
-      clue: '8 Horizontal — Objectif « Zéro Artificialisation Nette » fixé pour 2050.'
-    },
-    {
-      num: 9, dir: 'V', row: 7, col: 9, word: 'ADN',
-      clue: '9 Vertical — Molécule dosée (µg/g de sol) pour mesurer la biomasse microbienne.'
-    }
+    { num: 1, dir: 'H', row: 12, col: 4, word: 'TASSEMENT', clue: '1 Horizontal — Compression du sol par les engins, le piétinement ou le travail sur sol humide.' },
+    { num: 2, dir: 'V', row: 6, col: 11, word: 'EROSION', clue: '2 Vertical — Dégradation et transport des particules de la couche superficielle par l’eau ou le vent.' },
+    { num: 3, dir: 'H', row: 6, col: 7, word: 'MARNES', clue: '3 Horizontal — Roches sédimentaires argileuses présentes sur certains coteaux du Jura.' },
+    { num: 4, dir: 'V', row: 0, col: 8, word: 'XYNTHIA', clue: '4 Vertical — Tempête de 2010 ayant provoqué des submersions marines et des entrées d’eau salée.' },
+    { num: 5, dir: 'V', row: 2, col: 12, word: 'HUMUS', clue: '5 Vertical — Fraction sombre de la matière organique du sol, issue de sa transformation.' },
+    { num: 6, dir: 'H', row: 4, col: 10, word: 'LOMBRIC', clue: '6 Horizontal — Animal du sol qui creuse des galeries et participe au recyclage de la matière organique.' },
+    { num: 7, dir: 'H', row: 2, col: 4, word: 'LIMON', clue: '7 Horizontal — Particule minérale de taille intermédiaire, fréquente dans les sols sensibles à l’érosion.' },
+    { num: 8, dir: 'V', row: 11, col: 5, word: 'ZAN', clue: '8 Vertical — Objectif « Zéro Artificialisation Nette » fixé à l’horizon 2050.' },
+    { num: 9, dir: 'V', row: 6, col: 8, word: 'ADN', clue: '9 Vertical — Molécule utilisée pour caractériser la biomasse microbienne du sol.' }
   ]
 };
 const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
@@ -2856,6 +2829,18 @@ function runMatchGame(container, pairs, onFinish) {
 }
 
 // Jeu 5 : Textes à trous
+// Carnet de terrain : situations d'observation et vocabulaire appliqué.
+const CLOZE_ITEMS = [
+  { text: 'Après le passage répété d’un tracteur sur un sol humide, les roues laissent des ornières. Le phénomène observé est le {}. Il réduit la {} et freine la circulation de l’air et de l’eau.', ans: ['tassement', 'macroporosité'], distractors: ['salinisation', 'biodiversité', 'érosion'] },
+  { text: 'Sur une parcelle en pente laissée nue, la pluie entraîne des particules. On observe une {} hydrique. Lorsque l’eau creuse un chenal profond, celui-ci peut devenir une {}.', ans: ['érosion', 'ravine'], distractors: ['artificialisation', 'ornière', 'galerie'] },
+  { text: 'Sur un coteau du Jura, des terrains riches en {} peuvent devenir instables lorsque l’eau s’infiltre et favorise un {} de terrain.', ans: ['marnes', 'glissement'], distractors: ['limons', 'tassement', 'lessivage'] },
+  { text: 'Un sol couvert par des végétaux est mieux protégé contre l’impact des gouttes de pluie. Les racines et les résidus limitent le {} et favorisent l’infiltration de l’{}.', ans: ['ruissellement', 'eau'], distractors: ['compactage', 'azote', 'sodium'] },
+  { text: 'Les vers de terre appartiennent à la {} du sol. Leurs galeries améliorent la porosité et facilitent l’infiltration de l’{}.', ans: ['macrofaune', 'eau'], distractors: ['microfaune', 'atmosphère', 'roche'] },
+  { text: 'L’apport de résidus végétaux, de compost ou de fumier contribue à entretenir la {} organique. Cette ressource nourrit les organismes et participe à la stabilité de la structure du sol.', ans: ['matière'], distractors: ['roche', 'salinité', 'argile'] },
+  { text: 'Après une submersion marine, des sels peuvent s’accumuler dans le sol. Cette dégradation chimique est la {}. Le sel le plus courant est le chlorure de {}.', ans: ['salinisation', 'sodium'], distractors: ['érosion', 'potassium', 'tassement'] },
+  { text: 'La construction de routes et de parkings recouvre les sols et peut empêcher l’infiltration de l’eau : c’est l’{}. L’objectif ZAN signifie « Zéro {} Nette ».', ans: ['artificialisation', 'Artificialisation'], distractors: ['érosion', 'Imperméabilisation', 'Salinisation'] }
+];
+
 function runClozeGame(container, onFinish) {
   let idx = 0, errors = 0, pts = 0;
 
@@ -2872,7 +2857,7 @@ function runClozeGame(container, onFinish) {
           <span>Définition ${idx + 1} sur ${CLOZE_ITEMS.length}</span>
           <span>Cliquez sur un mot pour le placer ou le retirer</span>
         </div>
-        <h2 id="cloze-sentence" style="line-height:2.2;font-weight:600;"></h2>
+        <div class="context-box"><strong>Mission terrain :</strong> lisez la situation, repérez les indices d’observation puis complétez le compte-rendu avec les mots de la banque.</div>\n        <h2 id="cloze-sentence" style="line-height:2.2;font-weight:600;"></h2>
         <div class="word-bank" id="cloze-bank"></div>
         <button class="btn btn-primary" id="cloze-check">Vérifier la définition</button>
         <div class="feedback"></div>
@@ -3281,15 +3266,17 @@ function runCrosswordGame(container, onFinish) {
 
   $('#cw-check-grid').onclick = () => {
     let wrongCount = 0;
-    gridEl.querySelectorAll('.cw-letter').forEach((div, idxFlat) => {
-      const r = Math.floor(idxFlat / cols);
-      const c = idxFlat % cols;
-      div.classList.remove('bad-cell');
-      if (userGrid[r][c] && userGrid[r][c] !== gridMap[r][c].char) {
-        div.classList.add('bad-cell');
-        wrongCount++;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const div = gridEl.children[r * cols + c];
+        if (!gridMap[r][c] || !div) continue;
+        div.classList.remove('bad-cell');
+        if (userGrid[r][c] && userGrid[r][c] !== gridMap[r][c].char) {
+          div.classList.add('bad-cell');
+          wrongCount++;
+        }
       }
-    });
+    }
     if (wrongCount > 0) {
       errors++;
       sfx.err();
